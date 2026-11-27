@@ -231,6 +231,23 @@
   .modal{width:min(700px,100%)}
   .modal .full{max-width:580px;font-size:16.5px}
   .modal .full p{margin-bottom:12px}
+
+  /* v5: pestañas de moneda, título con presencia, fuentes más grandes */
+  .card-head{display:flex;align-items:center;justify-content:center;gap:13px;margin-bottom:4px}
+  .card-head .medallion{width:48px;height:48px;font-size:22px;flex:none;margin:0}
+  .card-head h4{font-size:27px;margin:0;line-height:1.1;text-align:left}
+  .tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:16px 0 10px}
+  .tab{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;font-family:'Jost',sans-serif;transition:all .2s}
+  .tab img{width:21px;height:15px;object-fit:cover;border-radius:3px;display:block}
+  .tab .globe{font-size:15px;line-height:1}
+  .tab:hover{border-color:var(--gold2);color:var(--gold-dark)}
+  .tab.activa{background:#8a6d2f;color:#fff;border-color:#8a6d2f}
+  .price-show{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:700;color:#2f2822;line-height:1.05;min-height:50px}
+  .price-show small{font-size:18px;color:var(--gold);letter-spacing:2px;font-weight:600}
+  .card .desc{font-size:16.5px}
+  .card .btn{font-size:16px}
+  .saber{font-size:16px}
+  .incluye-line{font-size:13.5px}
 </style>
 </head>
 <body>
@@ -319,7 +336,7 @@
       <p class="kicker">Estudios y precios</p>
       <h2>Elige el estudio que necesitas hoy</h2>
       <div class="ornament">✦</div>
-      <p>Precio principal en dólares y también en tu moneda local. Todos incluyen el informe en PDF y la sesión de 1 hora por WhatsApp (excepto Sesión Extra, que es solo la sesión).</p>
+      <p>Toca las pestañas de moneda de cada tarjeta para ver el precio en dólares o en tu moneda local. Todos incluyen el informe en PDF y la sesión de 1 hora por WhatsApp (excepto Sesión Extra, que es solo la sesión).</p>
     </div>
 
     <!-- CARTA NATAL -->
@@ -332,18 +349,17 @@
       <div class="cards una">
         <article class="card destacada" data-slug="carta-natal">
           <span class="badge">El más pedido</span>
-          <div class="medallion">☉</div>
-          <h4>Carta Natal</h4>
+          <div class="card-head"><div class="medallion">☉</div><h4>Carta Natal</h4></div>
           <p class="desc">Tu mapa personal de nacimiento: quién eres, tus talentos, tus retos y los patrones que repites.</p>
           <button class="saber" onclick="abrirModal('carta-natal')">Saber más</button>
           <div class="rule"></div>
-          <p class="price-main">$20 <span>USD</span></p>
-          <ul class="price-others">
-            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $70.000 COP</li>
-            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $30.000 ARS</li>
-            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 69 PEN</li>
-            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $20 USD</li>
-          </ul>
+          <div class="tabs">
+            <button class="tab activa" onclick="cambiarPrecio(this,'usd')"><span class="globe">🌐</span> USD</button>
+            <button class="tab" onclick="cambiarPrecio(this,'cop')"><img src="assets/img/banderas/co.png" alt="Bandera de Colombia"> COP</button>
+            <button class="tab" onclick="cambiarPrecio(this,'ars')"><img src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> ARS</button>
+            <button class="tab" onclick="cambiarPrecio(this,'pen')"><img src="assets/img/banderas/pe.png" alt="Bandera de Perú"> PEN</button>
+          </div>
+          <div class="price-show" data-usd="$20 USD" data-cop="$70.000 COP" data-ars="$30.000 ARS" data-pen="S/ 69 PEN">$20 <small>USD</small></div>
           <div class="spacer"></div>
           <p class="pay-label">Pagar con</p>
           <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
@@ -363,18 +379,17 @@
       </div>
       <div class="cards">
         <article class="card" data-slug="sinastria">
-          <div class="medallion">♥</div>
-          <h4>Sinastría</h4>
+          <div class="card-head"><div class="medallion">♥</div><h4>Sinastría</h4></div>
           <p class="desc">La comparación de tu carta con la de tu pareja: la química, lo que los une y lo que los desafía.</p>
           <button class="saber" onclick="abrirModal('sinastria')">Saber más</button>
           <div class="rule"></div>
-          <p class="price-main">$30 <span>USD</span></p>
-          <ul class="price-others">
-            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $100.000 COP</li>
-            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $48.000 ARS</li>
-            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 100 PEN</li>
-            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $30 USD</li>
-          </ul>
+          <div class="tabs">
+            <button class="tab activa" onclick="cambiarPrecio(this,'usd')"><span class="globe">🌐</span> USD</button>
+            <button class="tab" onclick="cambiarPrecio(this,'cop')"><img src="assets/img/banderas/co.png" alt="Bandera de Colombia"> COP</button>
+            <button class="tab" onclick="cambiarPrecio(this,'ars')"><img src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> ARS</button>
+            <button class="tab" onclick="cambiarPrecio(this,'pen')"><img src="assets/img/banderas/pe.png" alt="Bandera de Perú"> PEN</button>
+          </div>
+          <div class="price-show" data-usd="$30 USD" data-cop="$100.000 COP" data-ars="$48.000 ARS" data-pen="S/ 100 PEN">$30 <small>USD</small></div>
           <div class="spacer"></div>
           <p class="pay-label">Pagar con</p>
           <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BN9T14K445" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
@@ -383,18 +398,17 @@
                   <p class="incluye-line">Estudio de Sinastría entregado en PDF + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
         <article class="card" data-slug="carta-compuesta">
-          <div class="medallion">∞</div>
-          <h4>Carta Compuesta</h4>
+          <div class="card-head"><div class="medallion">∞</div><h4>Carta Compuesta</h4></div>
           <p class="desc">La carta de la relación misma: su energía, su propósito y hacia dónde va la pareja.</p>
           <button class="saber" onclick="abrirModal('carta-compuesta')">Saber más</button>
           <div class="rule"></div>
-          <p class="price-main">$30 <span>USD</span></p>
-          <ul class="price-others">
-            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $100.000 COP</li>
-            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $48.000 ARS</li>
-            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 100 PEN</li>
-            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $30 USD</li>
-          </ul>
+          <div class="tabs">
+            <button class="tab activa" onclick="cambiarPrecio(this,'usd')"><span class="globe">🌐</span> USD</button>
+            <button class="tab" onclick="cambiarPrecio(this,'cop')"><img src="assets/img/banderas/co.png" alt="Bandera de Colombia"> COP</button>
+            <button class="tab" onclick="cambiarPrecio(this,'ars')"><img src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> ARS</button>
+            <button class="tab" onclick="cambiarPrecio(this,'pen')"><img src="assets/img/banderas/pe.png" alt="Bandera de Perú"> PEN</button>
+          </div>
+          <div class="price-show" data-usd="$30 USD" data-cop="$100.000 COP" data-ars="$48.000 ARS" data-pen="S/ 100 PEN">$30 <small>USD</small></div>
           <div class="spacer"></div>
           <p class="pay-label">Pagar con</p>
           <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BN9T14K445" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
@@ -414,18 +428,17 @@
       </div>
       <div class="cards">
         <article class="card" data-slug="retorno-solar">
-          <div class="medallion">⟳</div>
-          <h4>Retorno Solar</h4>
+          <div class="card-head"><div class="medallion">⟳</div><h4>Retorno Solar</h4></div>
           <p class="desc">Tu año personal desde tu próximo cumpleaños: los temas, las oportunidades y los cuidados de este ciclo.</p>
           <button class="saber" onclick="abrirModal('retorno-solar')">Saber más</button>
           <div class="rule"></div>
-          <p class="price-main">$25 <span>USD</span></p>
-          <ul class="price-others">
-            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $85.000 COP</li>
-            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $40.000 ARS</li>
-            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 85 PEN</li>
-            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $25 USD</li>
-          </ul>
+          <div class="tabs">
+            <button class="tab activa" onclick="cambiarPrecio(this,'usd')"><span class="globe">🌐</span> USD</button>
+            <button class="tab" onclick="cambiarPrecio(this,'cop')"><img src="assets/img/banderas/co.png" alt="Bandera de Colombia"> COP</button>
+            <button class="tab" onclick="cambiarPrecio(this,'ars')"><img src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> ARS</button>
+            <button class="tab" onclick="cambiarPrecio(this,'pen')"><img src="assets/img/banderas/pe.png" alt="Bandera de Perú"> PEN</button>
+          </div>
+          <div class="price-show" data-usd="$25 USD" data-cop="$85.000 COP" data-ars="$40.000 ARS" data-pen="S/ 85 PEN">$25 <small>USD</small></div>
           <div class="spacer"></div>
           <p class="pay-label">Pagar con</p>
           <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_CR8711YNDE" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
@@ -434,18 +447,17 @@
                   <p class="incluye-line">Revolución Solar Anual en PDF + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
         <article class="card" data-slug="retorno-lunar">
-          <div class="medallion">☽</div>
-          <h4>Retorno Lunar</h4>
+          <div class="card-head"><div class="medallion">☽</div><h4>Retorno Lunar</h4></div>
           <p class="desc">Tu mes emocional: cómo viene tu ciclo lunar y cómo aprovecharlo semana a semana.</p>
           <button class="saber" onclick="abrirModal('retorno-lunar')">Saber más</button>
           <div class="rule"></div>
-          <p class="price-main">$15 <span>USD</span></p>
-          <ul class="price-others">
-            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $50.000 COP</li>
-            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $20.000 ARS</li>
-            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 50 PEN</li>
-            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $15 USD</li>
-          </ul>
+          <div class="tabs">
+            <button class="tab activa" onclick="cambiarPrecio(this,'usd')"><span class="globe">🌐</span> USD</button>
+            <button class="tab" onclick="cambiarPrecio(this,'cop')"><img src="assets/img/banderas/co.png" alt="Bandera de Colombia"> COP</button>
+            <button class="tab" onclick="cambiarPrecio(this,'ars')"><img src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> ARS</button>
+            <button class="tab" onclick="cambiarPrecio(this,'pen')"><img src="assets/img/banderas/pe.png" alt="Bandera de Perú"> PEN</button>
+          </div>
+          <div class="price-show" data-usd="$15 USD" data-cop="$50.000 COP" data-ars="$20.000 ARS" data-pen="S/ 50 PEN">$15 <small>USD</small></div>
           <div class="spacer"></div>
           <p class="pay-label">Pagar con</p>
           <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
@@ -465,18 +477,17 @@
       </div>
       <div class="cards">
         <article class="card" data-slug="transitos">
-          <div class="medallion">♄</div>
-          <h4>Tránsitos</h4>
+          <div class="card-head"><div class="medallion">♄</div><h4>Tránsitos</h4></div>
           <p class="desc">Qué están activando los planetas en tu vida hoy y en los próximos meses.</p>
           <button class="saber" onclick="abrirModal('transitos')">Saber más</button>
           <div class="rule"></div>
-          <p class="price-main">$20 <span>USD</span></p>
-          <ul class="price-others">
-            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $70.000 COP</li>
-            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $30.000 ARS</li>
-            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 69 PEN</li>
-            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $20 USD</li>
-          </ul>
+          <div class="tabs">
+            <button class="tab activa" onclick="cambiarPrecio(this,'usd')"><span class="globe">🌐</span> USD</button>
+            <button class="tab" onclick="cambiarPrecio(this,'cop')"><img src="assets/img/banderas/co.png" alt="Bandera de Colombia"> COP</button>
+            <button class="tab" onclick="cambiarPrecio(this,'ars')"><img src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> ARS</button>
+            <button class="tab" onclick="cambiarPrecio(this,'pen')"><img src="assets/img/banderas/pe.png" alt="Bandera de Perú"> PEN</button>
+          </div>
+          <div class="price-show" data-usd="$20 USD" data-cop="$70.000 COP" data-ars="$30.000 ARS" data-pen="S/ 69 PEN">$20 <small>USD</small></div>
           <div class="spacer"></div>
           <p class="pay-label">Pagar con</p>
           <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
@@ -485,18 +496,17 @@
                   <p class="incluye-line">Informe de Tránsitos Planetarios en PDF + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
         <article class="card" data-slug="eclipses">
-          <div class="medallion">◑</div>
-          <h4>Eclipses</h4>
+          <div class="card-head"><div class="medallion">◑</div><h4>Eclipses</h4></div>
           <p class="desc">Cómo te tocan los eclipses de la temporada: qué se cierra y qué comienza en tu vida.</p>
           <button class="saber" onclick="abrirModal('eclipses')">Saber más</button>
           <div class="rule"></div>
-          <p class="price-main">$15 <span>USD</span></p>
-          <ul class="price-others">
-            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $50.000 COP</li>
-            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $24.000 ARS</li>
-            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 50 PEN</li>
-            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $15 USD</li>
-          </ul>
+          <div class="tabs">
+            <button class="tab activa" onclick="cambiarPrecio(this,'usd')"><span class="globe">🌐</span> USD</button>
+            <button class="tab" onclick="cambiarPrecio(this,'cop')"><img src="assets/img/banderas/co.png" alt="Bandera de Colombia"> COP</button>
+            <button class="tab" onclick="cambiarPrecio(this,'ars')"><img src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> ARS</button>
+            <button class="tab" onclick="cambiarPrecio(this,'pen')"><img src="assets/img/banderas/pe.png" alt="Bandera de Perú"> PEN</button>
+          </div>
+          <div class="price-show" data-usd="$15 USD" data-cop="$50.000 COP" data-ars="$24.000 ARS" data-pen="S/ 50 PEN">$15 <small>USD</small></div>
           <div class="spacer"></div>
           <p class="pay-label">Pagar con</p>
           <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
@@ -516,18 +526,17 @@
       </div>
       <div class="cards">
         <article class="card" data-slug="atacires">
-          <div class="medallion">◐</div>
-          <h4>Atacires</h4>
+          <div class="card-head"><div class="medallion">◐</div><h4>Atacires</h4></div>
           <p class="desc">La técnica de los tiempos exactos: cuándo se mueven los eventos importantes de tu vida.</p>
           <button class="saber" onclick="abrirModal('atacires')">Saber más</button>
           <div class="rule"></div>
-          <p class="price-main">$20 <span>USD</span></p>
-          <ul class="price-others">
-            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $70.000 COP</li>
-            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $30.000 ARS</li>
-            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 69 PEN</li>
-            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $20 USD</li>
-          </ul>
+          <div class="tabs">
+            <button class="tab activa" onclick="cambiarPrecio(this,'usd')"><span class="globe">🌐</span> USD</button>
+            <button class="tab" onclick="cambiarPrecio(this,'cop')"><img src="assets/img/banderas/co.png" alt="Bandera de Colombia"> COP</button>
+            <button class="tab" onclick="cambiarPrecio(this,'ars')"><img src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> ARS</button>
+            <button class="tab" onclick="cambiarPrecio(this,'pen')"><img src="assets/img/banderas/pe.png" alt="Bandera de Perú"> PEN</button>
+          </div>
+          <div class="price-show" data-usd="$20 USD" data-cop="$70.000 COP" data-ars="$30.000 ARS" data-pen="S/ 69 PEN">$20 <small>USD</small></div>
           <div class="spacer"></div>
           <p class="pay-label">Pagar con</p>
           <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
@@ -536,18 +545,17 @@
                   <p class="incluye-line">Atacires y Ciclos de Vida en PDF + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
         <article class="card" data-slug="armonicos">
-          <div class="medallion">✧</div>
-          <h4>Armónicos</h4>
+          <div class="card-head"><div class="medallion">✧</div><h4>Armónicos</h4></div>
           <p class="desc">Tus patrones profundos y tus talentos ocultos, más allá de lo que muestra la carta básica.</p>
           <button class="saber" onclick="abrirModal('armonicos')">Saber más</button>
           <div class="rule"></div>
-          <p class="price-main">$20 <span>USD</span></p>
-          <ul class="price-others">
-            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $70.000 COP</li>
-            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $30.000 ARS</li>
-            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 69 PEN</li>
-            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $20 USD</li>
-          </ul>
+          <div class="tabs">
+            <button class="tab activa" onclick="cambiarPrecio(this,'usd')"><span class="globe">🌐</span> USD</button>
+            <button class="tab" onclick="cambiarPrecio(this,'cop')"><img src="assets/img/banderas/co.png" alt="Bandera de Colombia"> COP</button>
+            <button class="tab" onclick="cambiarPrecio(this,'ars')"><img src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> ARS</button>
+            <button class="tab" onclick="cambiarPrecio(this,'pen')"><img src="assets/img/banderas/pe.png" alt="Bandera de Perú"> PEN</button>
+          </div>
+          <div class="price-show" data-usd="$20 USD" data-cop="$70.000 COP" data-ars="$30.000 ARS" data-pen="S/ 69 PEN">$20 <small>USD</small></div>
           <div class="spacer"></div>
           <p class="pay-label">Pagar con</p>
           <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
@@ -556,18 +564,17 @@
                   <p class="incluye-line">Estudio de Cartas Armónicas en PDF + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
         <article class="card" data-slug="eventos-de-vida">
-          <div class="medallion">✦</div>
-          <h4>Eventos de Vida</h4>
+          <div class="card-head"><div class="medallion">✦</div><h4>Eventos de Vida</h4></div>
           <p class="desc">La cronología de tu historia: los eventos que te marcaron y lo que explican de ti hoy.</p>
           <button class="saber" onclick="abrirModal('eventos-de-vida')">Saber más</button>
           <div class="rule"></div>
-          <p class="price-main">$20 <span>USD</span></p>
-          <ul class="price-others">
-            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $70.000 COP</li>
-            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $30.000 ARS</li>
-            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 69 PEN</li>
-            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $20 USD</li>
-          </ul>
+          <div class="tabs">
+            <button class="tab activa" onclick="cambiarPrecio(this,'usd')"><span class="globe">🌐</span> USD</button>
+            <button class="tab" onclick="cambiarPrecio(this,'cop')"><img src="assets/img/banderas/co.png" alt="Bandera de Colombia"> COP</button>
+            <button class="tab" onclick="cambiarPrecio(this,'ars')"><img src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> ARS</button>
+            <button class="tab" onclick="cambiarPrecio(this,'pen')"><img src="assets/img/banderas/pe.png" alt="Bandera de Perú"> PEN</button>
+          </div>
+          <div class="price-show" data-usd="$20 USD" data-cop="$70.000 COP" data-ars="$30.000 ARS" data-pen="S/ 69 PEN">$20 <small>USD</small></div>
           <div class="spacer"></div>
           <p class="pay-label">Pagar con</p>
           <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
@@ -587,18 +594,17 @@
       </div>
       <div class="cards">
         <article class="card" data-slug="numerologia">
-          <div class="medallion">♆</div>
-          <h4>Numerología</h4>
+          <div class="card-head"><div class="medallion">♆</div><h4>Numerología</h4></div>
           <p class="desc">Tus números personales: tu número de vida, tu esencia y el tono de tu año personal.</p>
           <button class="saber" onclick="abrirModal('numerologia')">Saber más</button>
           <div class="rule"></div>
-          <p class="price-main">$15 <span>USD</span></p>
-          <ul class="price-others">
-            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $50.000 COP</li>
-            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $24.000 ARS</li>
-            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 50 PEN</li>
-            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $15 USD</li>
-          </ul>
+          <div class="tabs">
+            <button class="tab activa" onclick="cambiarPrecio(this,'usd')"><span class="globe">🌐</span> USD</button>
+            <button class="tab" onclick="cambiarPrecio(this,'cop')"><img src="assets/img/banderas/co.png" alt="Bandera de Colombia"> COP</button>
+            <button class="tab" onclick="cambiarPrecio(this,'ars')"><img src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> ARS</button>
+            <button class="tab" onclick="cambiarPrecio(this,'pen')"><img src="assets/img/banderas/pe.png" alt="Bandera de Perú"> PEN</button>
+          </div>
+          <div class="price-show" data-usd="$15 USD" data-cop="$50.000 COP" data-ars="$24.000 ARS" data-pen="S/ 50 PEN">$15 <small>USD</small></div>
           <div class="spacer"></div>
           <p class="pay-label">Pagar con</p>
           <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
@@ -607,18 +613,17 @@
                   <p class="incluye-line">Estudio Numerológico Profundo en PDF + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
         <article class="card" data-slug="angeologia">
-          <div class="medallion">☼</div>
-          <h4>Angeología</h4>
+          <div class="card-head"><div class="medallion">☼</div><h4>Angeología</h4></div>
           <p class="desc">Tu ángel de la guarda según tu nacimiento y el mensaje que tiene para tu momento.</p>
           <button class="saber" onclick="abrirModal('angeologia')">Saber más</button>
           <div class="rule"></div>
-          <p class="price-main">$15 <span>USD</span></p>
-          <ul class="price-others">
-            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $50.000 COP</li>
-            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $24.000 ARS</li>
-            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 50 PEN</li>
-            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $15 USD</li>
-          </ul>
+          <div class="tabs">
+            <button class="tab activa" onclick="cambiarPrecio(this,'usd')"><span class="globe">🌐</span> USD</button>
+            <button class="tab" onclick="cambiarPrecio(this,'cop')"><img src="assets/img/banderas/co.png" alt="Bandera de Colombia"> COP</button>
+            <button class="tab" onclick="cambiarPrecio(this,'ars')"><img src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> ARS</button>
+            <button class="tab" onclick="cambiarPrecio(this,'pen')"><img src="assets/img/banderas/pe.png" alt="Bandera de Perú"> PEN</button>
+          </div>
+          <div class="price-show" data-usd="$15 USD" data-cop="$50.000 COP" data-ars="$24.000 ARS" data-pen="S/ 50 PEN">$15 <small>USD</small></div>
           <div class="spacer"></div>
           <p class="pay-label">Pagar con</p>
           <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
@@ -627,18 +632,17 @@
                   <p class="incluye-line">Estudio Angeológico Sagrado en PDF + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
         <article class="card" data-slug="sesion-extra">
-          <div class="medallion">✆</div>
-          <h4>Sesión Extra</h4>
+          <div class="card-head"><div class="medallion">✆</div><h4>Sesión Extra</h4></div>
           <p class="desc">Una hora privada adicional por WhatsApp para profundizar en tu informe y resolver tus dudas.</p>
           <button class="saber" onclick="abrirModal('sesion-extra')">Saber más</button>
           <div class="rule"></div>
-          <p class="price-main">$15 <span>USD</span></p>
-          <ul class="price-others">
-            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $50.000 COP</li>
-            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $24.000 ARS</li>
-            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 50 PEN</li>
-            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $15 USD</li>
-          </ul>
+          <div class="tabs">
+            <button class="tab activa" onclick="cambiarPrecio(this,'usd')"><span class="globe">🌐</span> USD</button>
+            <button class="tab" onclick="cambiarPrecio(this,'cop')"><img src="assets/img/banderas/co.png" alt="Bandera de Colombia"> COP</button>
+            <button class="tab" onclick="cambiarPrecio(this,'ars')"><img src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> ARS</button>
+            <button class="tab" onclick="cambiarPrecio(this,'pen')"><img src="assets/img/banderas/pe.png" alt="Bandera de Perú"> PEN</button>
+          </div>
+          <div class="price-show" data-usd="$15 USD" data-cop="$50.000 COP" data-ars="$24.000 ARS" data-pen="S/ 50 PEN">$15 <small>USD</small></div>
           <div class="spacer"></div>
           <p class="pay-label">Pagar con</p>
           <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
@@ -652,7 +656,7 @@
     <!-- PAGOS LOCALES -->
     <div class="pagos">
       <h3>Medios de pago locales en tu país</h3>
-      <p>Aceptamos medios de pago locales en <b>Colombia, Argentina, Ecuador y Perú</b>, además de tarjeta débito o crédito y PayPal desde cualquier país. Paga en tu moneda y sin vueltas.</p>
+      <p>Si estás en <b>Colombia, Argentina, Ecuador o Perú</b>, puedes pagar con <b>medios de pago locales en tu propia moneda</b>, sin vueltas.</p><p style="margin-top:10px">¿Estás en <b>otro país</b>? También puedes contratar desde cualquier lugar del mundo: paga con <b>PayPal</b> o con tu <b>tarjeta débito o crédito en dólares (USD)</b>.</p>
       <div class="flags"><img class="flag-lg" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> <img class="flag-lg" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> <img class="flag-lg" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> <img class="flag-lg" src="assets/img/banderas/pe.png" alt="Bandera de Perú"></div>
     </div>
   </div>
@@ -779,6 +783,16 @@ function abrirLegal(clave){
   document.getElementById('mFull').innerHTML = doc.html;
   document.getElementById('modalOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
+}
+
+function cambiarPrecio(btn, moneda){
+  const card = btn.closest('.card');
+  card.querySelectorAll('.tab').forEach(t => t.classList.remove('activa'));
+  btn.classList.add('activa');
+  const show = card.querySelector('.price-show');
+  const txt = show.dataset[moneda];
+  const i = txt.lastIndexOf(' ');
+  show.innerHTML = txt.slice(0, i) + ' <small>' + txt.slice(i + 1) + '</small>';
 }
 document.addEventListener('keydown', e => { if(e.key === 'Escape') cerrarModal(); });
 </script>
