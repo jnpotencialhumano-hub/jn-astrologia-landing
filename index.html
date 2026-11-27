@@ -248,6 +248,25 @@
   .card .btn{font-size:16px}
   .saber{font-size:16px}
   .incluye-line{font-size:13.5px}
+
+  /* v6: títulos sobre la imagen, submenú e índice de categorías */
+  .grupo-img{position:relative}
+  .grupo-img img{height:260px}
+  .grupo-img{scroll-margin-top:170px}
+  .grupo-head.overlay{position:absolute;inset:0;margin:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(180deg,rgba(46,34,14,.30),rgba(46,34,14,.58));z-index:2}
+  .grupo-head.overlay h3{color:#fff7e8;font-size:42px;text-shadow:0 2px 18px rgba(0,0,0,.35);margin:0}
+  .grupo-head.overlay p{color:#f6ead1;font-size:17.5px;text-shadow:0 1px 10px rgba(0,0,0,.45);margin:8px 0 0}
+  .subnav{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px 14px;border-top:1px solid var(--line);background:rgba(255,252,246,.94)}
+  .subnav a{font-size:13.5px;font-weight:600;letter-spacing:.5px;color:var(--muted);text-decoration:none;padding:5px 13px;border-radius:999px;transition:all .2s}
+  .subnav a:hover{background:#f1e5cb;color:var(--gold-dark)}
+  .indice{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;max-width:1060px;margin:0 auto 44px}
+  .idx{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+  .idx:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(122,94,40,.14)}
+  .idx-ic{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fdf8ec,#efdfba);border:1px solid #e3d3a8;display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--gold-dark);flex:none}
+  .idx-tx b{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--ink);display:block;line-height:1.1}
+  .idx-tx small{font-size:14px;color:var(--muted);line-height:1.4;display:block;margin-top:3px}
+  .idx-go{margin-left:auto;color:var(--gold);font-size:21px;flex:none}
+  @media(max-width:560px){.grupo-head.overlay h3{font-size:30px}.grupo-head.overlay p{font-size:15px}}
 </style>
 </head>
 <body>
@@ -260,6 +279,9 @@
     </a>
     <a class="btn btn-wa btn-sm" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20estudios" target="_blank" rel="noopener">WhatsApp</a>
   </div>
+    <nav class="subnav">
+      <a href="#g-carta">Tu Carta Natal</a><a href="#g-pareja">Pareja</a><a href="#g-anio">Tu Año</a><a href="#g-momento">Tu Momento</a><a href="#g-ciclos">Tus Ciclos</a><a href="#g-luz">Tu Luz Interior</a>
+    </nav>
 </header>
 
 <!-- HERO -->
@@ -340,12 +362,16 @@
     </div>
 
     <!-- CARTA NATAL -->
+    <div class="indice">
+      <a class="idx" href="#g-carta"><span class="idx-ic">☉</span><span class="idx-tx"><b>Tu Carta Natal</b><small>Tu mapa de nacimiento: quién eres, tus talentos y los patrones que repites.</small></span><span class="idx-go">&rarr;</span></a>
+      <a class="idx" href="#g-pareja"><span class="idx-ic">♥</span><span class="idx-tx"><b>Tu relación de pareja</b><small>Cómo se entienden, qué los une y qué deben cuidar: Sinastría y Carta Compuesta.</small></span><span class="idx-go">&rarr;</span></a>
+      <a class="idx" href="#g-anio"><span class="idx-ic">⟳</span><span class="idx-tx"><b>Tu año y tus ciclos</b><small>La energía de tu año y de tu mes: Retorno Solar y Retorno Lunar.</small></span><span class="idx-go">&rarr;</span></a>
+      <a class="idx" href="#g-momento"><span class="idx-ic">♄</span><span class="idx-tx"><b>Tu momento actual</b><small>Lo que estás viviendo hoy y lo que viene: Tránsitos y Eclipses.</small></span><span class="idx-go">&rarr;</span></a>
+      <a class="idx" href="#g-ciclos"><span class="idx-ic">◐</span><span class="idx-tx"><b>Tus ciclos y tu historia</b><small>Los tiempos de tu vida y los eventos que te marcaron: Atacires, Armónicos y Eventos de Vida.</small></span><span class="idx-go">&rarr;</span></a>
+      <a class="idx" href="#g-luz"><span class="idx-ic">♆</span><span class="idx-tx"><b>Tu luz interior</b><small>Tus números personales, tu ángel de la guarda y tu sesión adicional.</small></span><span class="idx-go">&rarr;</span></a>
+    </div>
     <div class="grupo">
-      <div class="grupo-img"><img src="assets/img/carta-natal.webp" alt="Carta Natal de JN Astrología" loading="lazy"></div>
-      <div class="grupo-head">
-        <h3>Tu mapa personal</h3>
-        <p>El punto de partida: entender quién eres y por qué te pasa lo que te pasa.</p>
-      </div>
+      <div class="grupo-img" id="g-carta"><img src="assets/img/carta-natal.webp" alt="Carta Natal de JN Astrología" loading="lazy"><div class="grupo-head overlay"><h3>Tu mapa personal</h3><p>El punto de partida: entender quién eres y por qué te pasa lo que te pasa.</p></div></div>
       <div class="cards una">
         <article class="card destacada" data-slug="carta-natal">
           <span class="badge">El más pedido</span>
@@ -372,11 +398,7 @@
 
     <!-- PAREJA -->
     <div class="grupo">
-      <div class="grupo-img"><img src="assets/img/pareja-sinastria.webp" alt="Estudios de pareja de JN Astrología" loading="lazy"></div>
-      <div class="grupo-head">
-        <h3>Tu relación, con claridad</h3>
-        <p>Para entender el vínculo: qué los une, qué los desafía y cómo crecer juntos.</p>
-      </div>
+      <div class="grupo-img" id="g-pareja"><img src="assets/img/pareja-sinastria.webp" alt="Estudios de pareja de JN Astrología" loading="lazy"><div class="grupo-head overlay"><h3>Tu relación, con claridad</h3><p>Para entender el vínculo: qué los une, qué los desafía y cómo crecer juntos.</p></div></div>
       <div class="cards">
         <article class="card" data-slug="sinastria">
           <div class="card-head"><div class="medallion">♥</div><h4>Sinastría</h4></div>
@@ -421,11 +443,7 @@
 
     <!-- TU AÑO -->
     <div class="grupo">
-      <div class="grupo-img"><img src="assets/img/tu-anio-retornos.webp" alt="Retorno Solar y Retorno Lunar de JN Astrología" loading="lazy"></div>
-      <div class="grupo-head">
-        <h3>Tu año y tu mes, por adelantado</h3>
-        <p>Para planear con claridad lo que viene en este ciclo de tu vida.</p>
-      </div>
+      <div class="grupo-img" id="g-anio"><img src="assets/img/tu-anio-retornos.webp" alt="Retorno Solar y Retorno Lunar de JN Astrología" loading="lazy"><div class="grupo-head overlay"><h3>Tu año y tu mes, por adelantado</h3><p>Para planear con claridad lo que viene en este ciclo de tu vida.</p></div></div>
       <div class="cards">
         <article class="card" data-slug="retorno-solar">
           <div class="card-head"><div class="medallion">⟳</div><h4>Retorno Solar</h4></div>
@@ -470,11 +488,7 @@
 
     <!-- MOMENTO ACTUAL -->
     <div class="grupo">
-      <div class="grupo-img"><img src="assets/img/momento-actual.webp" alt="Tránsitos y Eclipses de JN Astrología" loading="lazy"></div>
-      <div class="grupo-head">
-        <h3>Lo que estás viviendo ahora</h3>
-        <p>El cielo de este momento y cómo te está moviendo por dentro.</p>
-      </div>
+      <div class="grupo-img" id="g-momento"><img src="assets/img/momento-actual.webp" alt="Tránsitos y Eclipses de JN Astrología" loading="lazy"><div class="grupo-head overlay"><h3>Lo que estás viviendo ahora</h3><p>El cielo de este momento y cómo te está moviendo por dentro.</p></div></div>
       <div class="cards">
         <article class="card" data-slug="transitos">
           <div class="card-head"><div class="medallion">♄</div><h4>Tránsitos</h4></div>
@@ -519,11 +533,7 @@
 
     <!-- CICLOS DE VIDA -->
     <div class="grupo">
-      <div class="grupo-img"><img src="assets/img/ciclos-de-vida.webp" alt="Ciclos de Vida de JN Astrología" loading="lazy"></div>
-      <div class="grupo-head">
-        <h3>Tus ciclos y tu historia</h3>
-        <p>La mirada profunda: los tiempos de tu vida y los eventos que la marcaron.</p>
-      </div>
+      <div class="grupo-img" id="g-ciclos"><img src="assets/img/ciclos-de-vida.webp" alt="Ciclos de Vida de JN Astrología" loading="lazy"><div class="grupo-head overlay"><h3>Tus ciclos y tu historia</h3><p>La mirada profunda: los tiempos de tu vida y los eventos que la marcaron.</p></div></div>
       <div class="cards">
         <article class="card" data-slug="atacires">
           <div class="card-head"><div class="medallion">◐</div><h4>Atacires</h4></div>
@@ -587,11 +597,7 @@
 
     <!-- LUZ INTERIOR -->
     <div class="grupo">
-      <div class="grupo-img"><img src="assets/img/luz-interior.webp" alt="Numerología y Angeología de JN Astrología" loading="lazy"></div>
-      <div class="grupo-head">
-        <h3>Tu luz interior</h3>
-        <p>Los números de tu vida, la guía de tus ángeles y tu sesión adicional.</p>
-      </div>
+      <div class="grupo-img" id="g-luz"><img src="assets/img/luz-interior.webp" alt="Numerología y Angeología de JN Astrología" loading="lazy"><div class="grupo-head overlay"><h3>Tu luz interior</h3><p>Los números de tu vida, la guía de tus ángeles y tu sesión adicional.</p></div></div>
       <div class="cards">
         <article class="card" data-slug="numerologia">
           <div class="card-head"><div class="medallion">♆</div><h4>Numerología</h4></div>
