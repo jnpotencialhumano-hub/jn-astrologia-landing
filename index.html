@@ -39,12 +39,12 @@
   .brand .bt span{color:var(--gold)}
   .brand small{display:block;font-family:'Jost',sans-serif;font-size:10px;letter-spacing:3.5px;color:var(--muted);text-transform:uppercase;font-weight:500;margin-top:3px}
   /* Buttons */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:500;border-radius:999px;padding:14px 28px;font-size:16px;text-align:center;transition:all .25s;border:1px solid transparent;cursor:pointer;letter-spacing:.3px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:500;border-radius:14px;padding:14px 28px;font-size:16px;text-align:center;transition:all .25s;border:1px solid transparent;cursor:pointer;letter-spacing:.3px}
   .btn-wa{background:linear-gradient(180deg,#2bd46b,var(--wa));color:#fff;box-shadow:0 10px 22px rgba(34,193,94,.30)}
   .btn-wa:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(34,193,94,.36)}
-  .btn-gold{background:linear-gradient(160deg,var(--gold2),var(--gold) 55%,var(--gold-dark));color:#fff;box-shadow:0 10px 22px rgba(176,141,60,.32)}
-  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(176,141,60,.4)}
-  .btn-paypal{background:#fff;color:#003087;border-color:#b9c8e4}
+  .btn-gold{background:#8a6d2f;color:#fff;box-shadow:0 8px 18px rgba(138,109,47,.28)}
+  .btn-gold:hover{background:#7a6027;transform:translateY(-2px);box-shadow:0 12px 24px rgba(138,109,47,.35)}
+  .btn-paypal{background:#fff;color:#003087;border-color:#b9c8e4;font-weight:600}
   .btn-paypal:hover{border-color:#003087;transform:translateY(-2px)}
   .btn-ghost{background:transparent;border-color:var(--gold2);color:var(--gold-dark)}
   .btn-ghost:hover{background:#fff}
@@ -106,7 +106,7 @@
   .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(160deg,var(--gold2),var(--gold-dark));color:#fff;font-size:11.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;border-radius:999px;padding:6px 16px;white-space:nowrap;box-shadow:0 8px 18px rgba(138,109,47,.35)}
   .medallion{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fdf3d3,var(--cream2));border:1.5px solid var(--gold2);display:flex;align-items:center;justify-content:center;font-size:31px;color:var(--gold-dark);font-family:'Cormorant Garamond',serif;box-shadow:inset 0 2px 8px rgba(255,255,255,.8),0 6px 14px rgba(138,109,47,.15)}
   .card h4{font-size:26px;margin:16px 0 6px}
-  .card .desc{color:var(--muted);font-size:15.5px;max-width:300px}
+  .card .desc{color:var(--muted);font-size:16.5px;max-width:320px;line-height:1.55}
   .card .rule{width:52px;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);margin:18px auto 4px}
   .price-main{font-family:'Cormorant Garamond',serif;font-size:50px;font-weight:700;color:#2f2822;line-height:1.05}
   .price-main span{font-size:20px;color:var(--gold);letter-spacing:2px;font-weight:600}
@@ -142,10 +142,33 @@
   .wa-float svg{width:31px;height:31px;fill:#fff}
 
 
-  .brand-lockup{height:56px;width:auto}
+  .brand-lockup{height:74px;width:auto}
   .hero-lockup{width:min(440px,88vw);height:auto;margin:0 auto 4px;filter:drop-shadow(0 10px 22px rgba(138,109,47,.20))}
   .cta-lockup{width:min(320px,80vw);height:auto;margin:0 auto 10px}
-  .footer-lockup{height:48px;width:auto;margin:0 auto 12px}
+  .footer-lockup{height:58px;width:auto;margin:0 auto 12px}
+
+  .pay-label{font-size:11.5px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin:18px 0 1px;font-weight:600}
+  .saber{margin-top:12px;background:none;border:0;color:var(--gold-dark);font-weight:600;font-size:15.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-family:'Jost',sans-serif;padding:4px}
+  .saber:hover{color:var(--gold)}
+  .incluye-line{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-size:12.8px;color:var(--muted);line-height:1.55}
+  .modal-overlay{position:fixed;inset:0;background:rgba(38,30,16,.55);z-index:200;display:none;align-items:flex-end;justify-content:center}
+  .modal-overlay.open{display:flex}
+  .modal{background:#fffdf8;width:min(620px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:40px 30px 32px;position:relative;text-align:center;box-shadow:0 -10px 50px rgba(0,0,0,.3)}
+  @media(min-width:700px){.modal-overlay{align-items:center;padding:22px}.modal{border-radius:24px}}
+  .modal .close{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:19px;cursor:pointer;color:var(--muted);line-height:1}
+  .modal h3{font-size:31px;margin:12px 0 10px}
+  .modal .full{color:var(--muted);text-align:left;font-size:16px;line-height:1.65;max-width:480px;margin:0 auto}
+  .modal .full b{color:var(--ink);font-weight:600}
+  .modal ul.ayuda{list-style:none;margin:8px 0 4px}
+  .modal ul.ayuda li{padding:5px 0 5px 26px;position:relative}
+  .modal ul.ayuda li::before{content:"✦";position:absolute;left:2px;color:var(--gold)}
+  .modal .incluye-line{max-width:480px;margin-left:auto;margin-right:auto}
+  .modal .btn{width:100%;margin-top:9px}
+  .modal .price-others{margin-bottom:4px}
+
+  .legal-links{display:flex;gap:6px 24px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .legal-links button{background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:'Jost',sans-serif;font-size:14px;padding:4px 2px}
+  .legal-links button:hover{color:var(--gold-dark)}
   .flag{width:21px;height:14px;object-fit:cover;border-radius:3px;display:inline-block;vertical-align:-2px;box-shadow:0 0 0 1px rgba(90,70,25,.15)}
   .flag-lg{width:44px;height:30px;object-fit:cover;border-radius:6px;display:inline-block;vertical-align:middle;box-shadow:0 4px 12px rgba(0,0,0,.35);margin:0 5px}
   /* Responsive: tablet */
@@ -160,7 +183,7 @@
     .hero{padding:44px 0 34px}
     .hero-logo{width:92px;height:92px}
     .brand .bt{font-size:21px}
-    .brand-lockup{height:44px}
+    .brand-lockup{height:56px}
     .brand img{width:38px;height:38px}
     .grupo-img{border-width:4px}
     .card{padding:34px 22px 26px}
@@ -168,7 +191,7 @@
     .play{width:70px;height:70px}
   }
   @media(max-width:520px){
-    .brand-lockup{height:38px}
+    .brand-lockup{height:46px}
     .brand small{display:none}
     header .btn{padding:9px 15px;font-size:13.5px}
     .hero p.sub{font-size:16.5px}
@@ -275,11 +298,12 @@
         <p>El punto de partida: entender quién eres y por qué te pasa lo que te pasa.</p>
       </div>
       <div class="cards una">
-        <article class="card destacada">
+        <article class="card destacada" data-slug="carta-natal">
           <span class="badge">El más pedido</span>
           <div class="medallion">☉</div>
           <h4>Carta Natal</h4>
-          <p class="desc">Carta Natal completa entregada en PDF (unas 40 páginas) + sesión de 1 hora programada vía WhatsApp.</p>
+          <p class="desc">Tu mapa personal de nacimiento: quién eres, tus talentos, tus retos y los patrones que repites.</p>
+          <button class="saber" onclick="abrirModal('carta-natal')">Saber más</button>
           <div class="rule"></div>
           <p class="price-main">$20 <span>USD</span></p>
           <ul class="price-others">
@@ -289,9 +313,11 @@
             <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $20 USD</li>
           </ul>
           <div class="spacer"></div>
-          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
-          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/X7XKW8JAJAQKU" target="_blank" rel="noopener">Pagar con PayPal</a>
-          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Carta%20Natal" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <p class="pay-label">Pagar con</p>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/X7XKW8JAJAQKU" target="_blank" rel="noopener">PayPal</a>
+          <a class="btn btn-wa" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Carta%20Natal" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+                  <p class="incluye-line">Carta Natal completa entregada en PDF (unas 40 páginas) + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
       </div>
     </div>
@@ -304,10 +330,11 @@
         <p>Para entender el vínculo: qué los une, qué los desafía y cómo crecer juntos.</p>
       </div>
       <div class="cards">
-        <article class="card">
+        <article class="card" data-slug="sinastria">
           <div class="medallion">♥</div>
           <h4>Sinastría</h4>
-          <p class="desc">Estudio de Sinastría entregado en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <p class="desc">La comparación de tu carta con la de tu pareja: la química, lo que los une y lo que los desafía.</p>
+          <button class="saber" onclick="abrirModal('sinastria')">Saber más</button>
           <div class="rule"></div>
           <p class="price-main">$30 <span>USD</span></p>
           <ul class="price-others">
@@ -317,14 +344,17 @@
             <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $30 USD</li>
           </ul>
           <div class="spacer"></div>
-          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BN9T14K445" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
-          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/Y4NSPBEA66RYN" target="_blank" rel="noopener">Pagar con PayPal</a>
-          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Sinastr%C3%ADa" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <p class="pay-label">Pagar con</p>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BN9T14K445" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/Y4NSPBEA66RYN" target="_blank" rel="noopener">PayPal</a>
+          <a class="btn btn-wa" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Sinastr%C3%ADa" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+                  <p class="incluye-line">Estudio de Sinastría entregado en PDF + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
-        <article class="card">
+        <article class="card" data-slug="carta-compuesta">
           <div class="medallion">∞</div>
           <h4>Carta Compuesta</h4>
-          <p class="desc">Carta Compuesta del Vínculo en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <p class="desc">La carta de la relación misma: su energía, su propósito y hacia dónde va la pareja.</p>
+          <button class="saber" onclick="abrirModal('carta-compuesta')">Saber más</button>
           <div class="rule"></div>
           <p class="price-main">$30 <span>USD</span></p>
           <ul class="price-others">
@@ -334,9 +364,11 @@
             <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $30 USD</li>
           </ul>
           <div class="spacer"></div>
-          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BN9T14K445" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
-          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/Y4NSPBEA66RYN" target="_blank" rel="noopener">Pagar con PayPal</a>
-          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Carta%20Compuesta" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <p class="pay-label">Pagar con</p>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BN9T14K445" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/Y4NSPBEA66RYN" target="_blank" rel="noopener">PayPal</a>
+          <a class="btn btn-wa" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Carta%20Compuesta" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+                  <p class="incluye-line">Carta Compuesta del Vínculo en PDF + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
       </div>
     </div>
@@ -349,10 +381,11 @@
         <p>Para planear con claridad lo que viene en este ciclo de tu vida.</p>
       </div>
       <div class="cards">
-        <article class="card">
+        <article class="card" data-slug="retorno-solar">
           <div class="medallion">⟳</div>
           <h4>Retorno Solar</h4>
-          <p class="desc">Revolución Solar Anual en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <p class="desc">Tu año personal desde tu próximo cumpleaños: los temas, las oportunidades y los cuidados de este ciclo.</p>
+          <button class="saber" onclick="abrirModal('retorno-solar')">Saber más</button>
           <div class="rule"></div>
           <p class="price-main">$25 <span>USD</span></p>
           <ul class="price-others">
@@ -362,14 +395,17 @@
             <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $25 USD</li>
           </ul>
           <div class="spacer"></div>
-          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_CR8711YNDE" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
-          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/3JQTKUWJMTLJW" target="_blank" rel="noopener">Pagar con PayPal</a>
-          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Retorno%20Solar" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <p class="pay-label">Pagar con</p>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_CR8711YNDE" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/3JQTKUWJMTLJW" target="_blank" rel="noopener">PayPal</a>
+          <a class="btn btn-wa" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Retorno%20Solar" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+                  <p class="incluye-line">Revolución Solar Anual en PDF + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
-        <article class="card">
+        <article class="card" data-slug="retorno-lunar">
           <div class="medallion">☽</div>
           <h4>Retorno Lunar</h4>
-          <p class="desc">Revolución Lunar Mensual en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <p class="desc">Tu mes emocional: cómo viene tu ciclo lunar y cómo aprovecharlo semana a semana.</p>
+          <button class="saber" onclick="abrirModal('retorno-lunar')">Saber más</button>
           <div class="rule"></div>
           <p class="price-main">$15 <span>USD</span></p>
           <ul class="price-others">
@@ -379,9 +415,11 @@
             <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $15 USD</li>
           </ul>
           <div class="spacer"></div>
-          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
-          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/SPBWVQLSSG9KA" target="_blank" rel="noopener">Pagar con PayPal</a>
-          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Retorno%20Lunar" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <p class="pay-label">Pagar con</p>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/SPBWVQLSSG9KA" target="_blank" rel="noopener">PayPal</a>
+          <a class="btn btn-wa" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Retorno%20Lunar" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+                  <p class="incluye-line">Revolución Lunar Mensual en PDF + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
       </div>
     </div>
@@ -394,10 +432,11 @@
         <p>El cielo de este momento y cómo te está moviendo por dentro.</p>
       </div>
       <div class="cards">
-        <article class="card">
+        <article class="card" data-slug="transitos">
           <div class="medallion">♄</div>
           <h4>Tránsitos</h4>
-          <p class="desc">Informe de Tránsitos Planetarios en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <p class="desc">Qué están activando los planetas en tu vida hoy y en los próximos meses.</p>
+          <button class="saber" onclick="abrirModal('transitos')">Saber más</button>
           <div class="rule"></div>
           <p class="price-main">$20 <span>USD</span></p>
           <ul class="price-others">
@@ -407,14 +446,17 @@
             <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $20 USD</li>
           </ul>
           <div class="spacer"></div>
-          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
-          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/X7XKW8JAJAQKU" target="_blank" rel="noopener">Pagar con PayPal</a>
-          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Tr%C3%A1nsitos" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <p class="pay-label">Pagar con</p>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/X7XKW8JAJAQKU" target="_blank" rel="noopener">PayPal</a>
+          <a class="btn btn-wa" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Tr%C3%A1nsitos" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+                  <p class="incluye-line">Informe de Tránsitos Planetarios en PDF + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
-        <article class="card">
+        <article class="card" data-slug="eclipses">
           <div class="medallion">◑</div>
           <h4>Eclipses</h4>
-          <p class="desc">Estudio de Eclipses e Impacto Natal en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <p class="desc">Cómo te tocan los eclipses de la temporada: qué se cierra y qué comienza en tu vida.</p>
+          <button class="saber" onclick="abrirModal('eclipses')">Saber más</button>
           <div class="rule"></div>
           <p class="price-main">$15 <span>USD</span></p>
           <ul class="price-others">
@@ -424,9 +466,11 @@
             <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $15 USD</li>
           </ul>
           <div class="spacer"></div>
-          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
-          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/SPBWVQLSSG9KA" target="_blank" rel="noopener">Pagar con PayPal</a>
-          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Eclipses" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <p class="pay-label">Pagar con</p>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/SPBWVQLSSG9KA" target="_blank" rel="noopener">PayPal</a>
+          <a class="btn btn-wa" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Eclipses" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+                  <p class="incluye-line">Estudio de Eclipses e Impacto Natal en PDF + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
       </div>
     </div>
@@ -439,10 +483,11 @@
         <p>La mirada profunda: los tiempos de tu vida y los eventos que la marcaron.</p>
       </div>
       <div class="cards">
-        <article class="card">
+        <article class="card" data-slug="atacires">
           <div class="medallion">◐</div>
           <h4>Atacires</h4>
-          <p class="desc">Atacires y Ciclos de Vida en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <p class="desc">La técnica de los tiempos exactos: cuándo se mueven los eventos importantes de tu vida.</p>
+          <button class="saber" onclick="abrirModal('atacires')">Saber más</button>
           <div class="rule"></div>
           <p class="price-main">$20 <span>USD</span></p>
           <ul class="price-others">
@@ -452,14 +497,17 @@
             <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $20 USD</li>
           </ul>
           <div class="spacer"></div>
-          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
-          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/X7XKW8JAJAQKU" target="_blank" rel="noopener">Pagar con PayPal</a>
-          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Atacires" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <p class="pay-label">Pagar con</p>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/X7XKW8JAJAQKU" target="_blank" rel="noopener">PayPal</a>
+          <a class="btn btn-wa" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Atacires" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+                  <p class="incluye-line">Atacires y Ciclos de Vida en PDF + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
-        <article class="card">
+        <article class="card" data-slug="armonicos">
           <div class="medallion">✧</div>
           <h4>Armónicos</h4>
-          <p class="desc">Estudio de Cartas Armónicas en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <p class="desc">Tus patrones profundos y tus talentos ocultos, más allá de lo que muestra la carta básica.</p>
+          <button class="saber" onclick="abrirModal('armonicos')">Saber más</button>
           <div class="rule"></div>
           <p class="price-main">$20 <span>USD</span></p>
           <ul class="price-others">
@@ -469,14 +517,17 @@
             <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $20 USD</li>
           </ul>
           <div class="spacer"></div>
-          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
-          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/X7XKW8JAJAQKU" target="_blank" rel="noopener">Pagar con PayPal</a>
-          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Arm%C3%B3nicos" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <p class="pay-label">Pagar con</p>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/X7XKW8JAJAQKU" target="_blank" rel="noopener">PayPal</a>
+          <a class="btn btn-wa" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Arm%C3%B3nicos" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+                  <p class="incluye-line">Estudio de Cartas Armónicas en PDF + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
-        <article class="card">
+        <article class="card" data-slug="eventos-de-vida">
           <div class="medallion">✦</div>
           <h4>Eventos de Vida</h4>
-          <p class="desc">Cronología de Eventos de Vida en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <p class="desc">La cronología de tu historia: los eventos que te marcaron y lo que explican de ti hoy.</p>
+          <button class="saber" onclick="abrirModal('eventos-de-vida')">Saber más</button>
           <div class="rule"></div>
           <p class="price-main">$20 <span>USD</span></p>
           <ul class="price-others">
@@ -486,9 +537,11 @@
             <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $20 USD</li>
           </ul>
           <div class="spacer"></div>
-          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
-          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/X7XKW8JAJAQKU" target="_blank" rel="noopener">Pagar con PayPal</a>
-          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Eventos%20de%20Vida" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <p class="pay-label">Pagar con</p>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/X7XKW8JAJAQKU" target="_blank" rel="noopener">PayPal</a>
+          <a class="btn btn-wa" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Eventos%20de%20Vida" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+                  <p class="incluye-line">Cronología de Eventos de Vida en PDF + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
       </div>
     </div>
@@ -501,10 +554,11 @@
         <p>Los números de tu vida, la guía de tus ángeles y tu sesión adicional.</p>
       </div>
       <div class="cards">
-        <article class="card">
+        <article class="card" data-slug="numerologia">
           <div class="medallion">♆</div>
           <h4>Numerología</h4>
-          <p class="desc">Estudio Numerológico Profundo en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <p class="desc">Tus números personales: tu número de vida, tu esencia y el tono de tu año personal.</p>
+          <button class="saber" onclick="abrirModal('numerologia')">Saber más</button>
           <div class="rule"></div>
           <p class="price-main">$15 <span>USD</span></p>
           <ul class="price-others">
@@ -514,14 +568,17 @@
             <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $15 USD</li>
           </ul>
           <div class="spacer"></div>
-          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
-          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/SPBWVQLSSG9KA" target="_blank" rel="noopener">Pagar con PayPal</a>
-          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Numerolog%C3%ADa" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <p class="pay-label">Pagar con</p>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/SPBWVQLSSG9KA" target="_blank" rel="noopener">PayPal</a>
+          <a class="btn btn-wa" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Numerolog%C3%ADa" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+                  <p class="incluye-line">Estudio Numerológico Profundo en PDF + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
-        <article class="card">
+        <article class="card" data-slug="angeologia">
           <div class="medallion">☼</div>
           <h4>Angeología</h4>
-          <p class="desc">Estudio Angeológico Sagrado en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <p class="desc">Tu ángel de la guarda según tu nacimiento y el mensaje que tiene para tu momento.</p>
+          <button class="saber" onclick="abrirModal('angeologia')">Saber más</button>
           <div class="rule"></div>
           <p class="price-main">$15 <span>USD</span></p>
           <ul class="price-others">
@@ -531,14 +588,17 @@
             <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $15 USD</li>
           </ul>
           <div class="spacer"></div>
-          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
-          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/SPBWVQLSSG9KA" target="_blank" rel="noopener">Pagar con PayPal</a>
-          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Angeolog%C3%ADa" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <p class="pay-label">Pagar con</p>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/SPBWVQLSSG9KA" target="_blank" rel="noopener">PayPal</a>
+          <a class="btn btn-wa" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Angeolog%C3%ADa" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+                  <p class="incluye-line">Estudio Angeológico Sagrado en PDF + sesión de 1 hora programada vía WhatsApp.</p>
         </article>
-        <article class="card">
+        <article class="card" data-slug="sesion-extra">
           <div class="medallion">✆</div>
           <h4>Sesión Extra</h4>
-          <p class="desc">Sesión Privada Adicional de 1 hora por WhatsApp, para seguir resolviendo tus dudas.</p>
+          <p class="desc">Una hora privada adicional por WhatsApp para profundizar en tu informe y resolver tus dudas.</p>
+          <button class="saber" onclick="abrirModal('sesion-extra')">Saber más</button>
           <div class="rule"></div>
           <p class="price-main">$15 <span>USD</span></p>
           <ul class="price-others">
@@ -548,9 +608,11 @@
             <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $15 USD</li>
           </ul>
           <div class="spacer"></div>
-          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
-          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/SPBWVQLSSG9KA" target="_blank" rel="noopener">Pagar con PayPal</a>
-          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20una%20Sesi%C3%B3n%20Extra%20de%201%20hora" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <p class="pay-label">Pagar con</p>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Tarjeta débito / crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/SPBWVQLSSG9KA" target="_blank" rel="noopener">PayPal</a>
+          <a class="btn btn-wa" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20una%20Sesi%C3%B3n%20Extra%20de%201%20hora" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+                  <p class="incluye-line">Sesión Privada Adicional de 1 hora por WhatsApp, para seguir resolviendo tus dudas.</p>
         </article>
       </div>
     </div>
@@ -614,6 +676,13 @@
     <img class="footer-lockup" src="assets/img/logo-completo-horizontal.png" alt="JN Astrología — Informes astrológicos personales">
     <p><b style="color:var(--gold-dark)">JN Astrología</b> · Informes astrológicos personales en PDF + sesión por WhatsApp</p>
     <p>Pagos locales en Colombia <img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> · Argentina <img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> · Ecuador <img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> · Perú <img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"></p>
+    <div class="legal-links">
+      <button onclick="abrirLegal('terminos')">Términos y Condiciones</button>
+      <button onclick="abrirLegal('privacidad')">Política de Privacidad</button>
+      <button onclick="abrirLegal('reembolsos')">Reembolsos y Cancelaciones</button>
+      <button onclick="abrirLegal('aviso')">Aviso Legal</button>
+    </div>
+    <p style="margin-top:14px">© 2026 JN Astrología · Todos los derechos reservados</p>
   </div>
 </footer>
 
@@ -628,5 +697,65 @@ function cargarVideo(){
 }
 </script>
 
+
+<!-- VENTANA SABER MÁS -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)cerrarModal()">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="close" onclick="cerrarModal()" aria-label="Cerrar">✕</button>
+    <div class="medallion" id="mMedallion" style="margin:0 auto"></div>
+    <h3 id="mTitle"></h3>
+    <div class="full" id="mFull"></div>
+    <div class="rule" style="width:52px;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);margin:20px auto 4px"></div>
+    <div id="mPrices"></div>
+    <p class="pay-label" id="mPayLabel">Pagar con</p>
+    <div id="mButtons"></div>
+    <p class="incluye-line" id="mIncluye"></p>
+  </div>
+</div>
+<script>
+const INFO = {"carta-natal": {"nombre": "Carta Natal", "full": "<p>La Carta Natal es la foto del cielo en el momento exacto en que naciste, y es el estudio más completo de JN Astrología: un informe integral que explica tu forma de ser, de amar, de trabajar y de decidir.</p><p><b>Te ayuda a:</b></p><ul class='ayuda'><li>Entender por qué repites los mismos patrones en el amor, el dinero y tus decisiones.</li><li>Descubrir tus talentos y tu vocación.</li><li>Conocer tus retos y cómo trabajarlos a tu favor.</li></ul>"}, "sinastria": {"nombre": "Sinastría", "full": "<p>La Sinastría compara la carta natal de dos personas para mostrar cómo se relacionan de verdad: dónde la relación fluye y dónde aparecen los roces.</p><p><b>Te ayuda a:</b></p><ul class='ayuda'><li>Ver la compatibilidad emocional, mental y física.</li><li>Entender los puntos de conflicto y cómo manejarlos.</li><li>Saber qué fortalece el vínculo y qué lo desgasta.</li></ul>"}, "carta-compuesta": {"nombre": "Carta Compuesta", "full": "<p>La Carta Compuesta crea una carta nueva a partir de las dos cartas natales: es la carta de la relación, como si la pareja fuera una tercera persona, con su propia energía y su propio camino.</p><p><b>Te ayuda a:</b></p><ul class='ayuda'><li>Conocer el propósito de la relación.</li><li>Entender cómo los ven los demás como pareja.</li><li>Ver las etapas y los desafíos propios del vínculo.</li></ul>"}, "retorno-solar": {"nombre": "Retorno Solar", "full": "<p>Cada año, en tu cumpleaños, el Sol vuelve al punto exacto de tu nacimiento. Esa carta, tu Retorno o Revolución Solar, marca los temas principales de tu año personal, de cumpleaños a cumpleaños.</p><p><b>Te ayuda a:</b></p><ul class='ayuda'><li>Saber en qué área de tu vida se mueve el año: amor, trabajo, dinero, salud.</li><li>Planear tus decisiones importantes en mejor momento.</li><li>Conocer los meses más fuertes y los de más cuidado.</li></ul>"}, "retorno-lunar": {"nombre": "Retorno Lunar", "full": "<p>Cada mes la Luna regresa a su posición natal y abre un ciclo emocional nuevo. Tu Retorno Lunar muestra el tono de ese mes y sus momentos clave.</p><p><b>Te ayuda a:</b></p><ul class='ayuda'><li>Entender tus emociones y tus reacciones de este mes.</li><li>Elegir mejores momentos para conversar, decidir o descansar.</li><li>Vivir el mes con menos fricción y más claridad.</li></ul>"}, "transitos": {"nombre": "Tránsitos", "full": "<p>Los Tránsitos son los movimientos actuales de los planetas y la forma en que tocan tu carta natal. Este informe te muestra qué procesos estás viviendo ahora y cuánto duran.</p><p><b>Te ayuda a:</b></p><ul class='ayuda'><li>Entender por qué estás viviendo lo que estás viviendo.</li><li>Conocer qué temas se activan: cambios, cierres, inicios.</li><li>Prepararte para los meses que vienen, con fechas clave.</li></ul>"}, "eclipses": {"nombre": "Eclipses", "full": "<p>Los eclipses son aceleradores de cambios. Este estudio cruza los eclipses de la temporada con tu carta natal para mostrar qué área de tu vida se está moviendo.</p><p><b>Te ayuda a:</b></p><ul class='ayuda'><li>Saber qué tema se cierra o se revela en tu vida.</li><li>Entender los cambios repentinos de esta temporada.</li><li>Aprovechar el impulso del eclipse a tu favor.</li></ul>"}, "atacires": {"nombre": "Atacires", "full": "<p>Los Atacires son una técnica de precisión que mueve tu carta natal para señalar los momentos en que se activan los eventos importantes de tu vida.</p><p><b>Te ayuda a:</b></p><ul class='ayuda'><li>Ubicar las fechas en que se mueven tus temas clave.</li><li>Entender la secuencia de tus grandes etapas.</li><li>Anticipar ventanas de cambio y de oportunidad.</li></ul>"}, "armonicos": {"nombre": "Armónicos", "full": "<p>Las Cartas Armónicas revelan capas profundas de tu personalidad que no se ven en la carta natal básica: talentos, motivaciones internas y patrones que se repiten.</p><p><b>Te ayuda a:</b></p><ul class='ayuda'><li>Descubrir talentos que no sabías que tenías.</li><li>Entender tus motivaciones más profundas.</li><li>Ver con claridad los patrones internos que se repiten.</li></ul>"}, "eventos-de-vida": {"nombre": "Eventos de Vida", "full": "<p>Este estudio ordena los grandes eventos de tu vida —mudanzas, amores, pérdidas, logros— y los cruza con tu carta para mostrar el hilo que los une.</p><p><b>Te ayuda a:</b></p><ul class='ayuda'><li>Entender el sentido de lo que ya viviste.</li><li>Ver el patrón de tus grandes etapas.</li><li>Cerrar ciclos con más claridad y más paz.</li></ul>"}, "numerologia": {"nombre": "Numerología", "full": "<p>La Numerología estudia los números de tu fecha de nacimiento y de tu nombre. Este informe profundo revela tu número de vida, tu esencia y tus ciclos personales.</p><p><b>Te ayuda a:</b></p><ul class='ayuda'><li>Conocer tu número de vida y lo que viniste a aprender.</li><li>Entender tu año personal y su energía.</li><li>Descubrir tus dones y tus desafíos numéricos.</li></ul>"}, "angeologia": {"nombre": "Angeología", "full": "<p>La Angeología identifica, según tu fecha de nacimiento, el ángel que te acompaña y su cualidad principal. Este estudio sagrado te acerca a su guía para tu momento de vida.</p><p><b>Te ayuda a:</b></p><ul class='ayuda'><li>Conocer el nombre y la cualidad de tu ángel.</li><li>Recibir su mensaje para lo que estás viviendo.</li><li>Saber cómo conectar con su guía en tu día a día.</li></ul>"}, "sesion-extra": {"nombre": "Sesión Extra", "full": "<p>Si ya recibiste uno de nuestros informes y quieres ir más profundo, la Sesión Extra es una hora privada adicional por WhatsApp, uno a uno, en el horario que acordemos.</p><p><b>Te ayuda a:</b></p><ul class='ayuda'><li>Resolver las dudas que te quedaron de tu informe.</li><li>Profundizar en un tema puntual: amor, dinero, decisiones.</li><li>Pedir orientación sobre un momento concreto de tu vida.</li></ul>"}};
+function mostrarCompra(v){
+  document.getElementById('mPrices').style.display = v ? '' : 'none';
+  document.getElementById('mPayLabel').style.display = v ? '' : 'none';
+  document.getElementById('mButtons').style.display = v ? '' : 'none';
+  document.getElementById('mIncluye').style.display = v ? '' : 'none';
+}
+function abrirModal(slug){
+  mostrarCompra(true);
+  const card = document.querySelector('article[data-slug="'+slug+'"]');
+  const info = INFO[slug];
+  if(!card || !info) return;
+  document.getElementById('mMedallion').textContent = card.querySelector('.medallion').textContent;
+  document.getElementById('mTitle').textContent = info.nombre;
+  document.getElementById('mFull').innerHTML = info.full;
+  const prices = document.getElementById('mPrices');
+  prices.innerHTML = '';
+  prices.appendChild(card.querySelector('.price-main').cloneNode(true));
+  prices.appendChild(card.querySelector('.price-others').cloneNode(true));
+  const btns = document.getElementById('mButtons');
+  btns.innerHTML = '';
+  card.querySelectorAll('a.btn').forEach(a => btns.appendChild(a.cloneNode(true)));
+  document.getElementById('mIncluye').textContent = card.querySelector('.incluye-line').textContent;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function cerrarModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+const LEGAL = {"terminos": {"titulo": "Términos y Condiciones", "html": "\n<p><b>1. El servicio.</b> JN Astrología ofrece estudios astrológicos personalizados en formato digital: un informe en PDF y una sesión privada de 1 hora por WhatsApp (la Sesión Extra es solo la sesión, sin informe). Al comprar aceptas estos términos.</p>\n<p><b>2. Cómo funciona tu compra.</b> Confirmado el pago, te contactamos por WhatsApp para pedirte los datos necesarios: nombre completo, fecha, hora y lugar de nacimiento (en estudios de pareja, los datos de ambas personas) y acordar la entrega del informe y el horario de tu sesión.</p>\n<p><b>3. Entrega.</b> El informe se envía en PDF por WhatsApp o por el medio que acordemos. El tiempo de elaboración se confirma al momento de la compra, según la agenda. La sesión dura 1 hora y se programa de común acuerdo.</p>\n<p><b>4. Precios y pagos.</b> Los precios están en dólares (USD) y mostramos equivalencias en pesos colombianos, pesos argentinos y soles peruanos; para Ecuador aplica el precio en USD. Los pagos se procesan en las plataformas externas de pago (tarjeta débito/crédito o PayPal); JN Astrología no recibe ni guarda los datos de tu tarjeta.</p>\n<p><b>5. Tus datos de nacimiento.</b> Es tu responsabilidad enviarlos correctos. Si notas un error, avísanos de inmediato por WhatsApp: si el informe aún no se ha elaborado, la corrección no tiene costo.</p>\n<p><b>6. Uso personal.</b> Tu informe es personal e intransferible: no puede revenderse ni publicarse como propio.</p>\n<p><b>7. Cambios.</b> Podemos actualizar estos términos; para tu compra rigen los que estaban vigentes cuando pagaste.</p>\n<p><b>8. Contacto.</b> WhatsApp +57 321 4607575.</p>"}, "privacidad": {"titulo": "Política de Privacidad", "html": "\n<p>En JN Astrología tratamos tus datos personales conforme a la Ley 1581 de 2012 de Colombia (protección de datos personales).</p>\n<p><b>Qué datos recogemos.</b> Tu nombre, tu número de WhatsApp, tu correo si lo compartes, y tu fecha, hora y lugar de nacimiento. En estudios de pareja recogemos también los datos de nacimiento de la otra persona; al enviarlos confirmas que cuentas con su autorización.</p>\n<p><b>Para qué los usamos.</b> Únicamente para elaborar tu informe, programar y realizar tu sesión, y atender tus mensajes. No vendemos, alquilamos ni cedemos tus datos con fines publicitarios.</p>\n<p><b>Conservación.</b> Guardamos tus datos solo el tiempo necesario para prestarte el servicio y atender solicitudes posteriores, con medidas razonables de seguridad.</p>\n<p><b>Tus derechos.</b> Puedes conocer, actualizar, rectificar y suprimir tus datos, y revocar esta autorización, escribiéndonos por WhatsApp al +57 321 4607575. Respondemos dentro de los plazos que establece la ley.</p>\n<p><b>Terceros.</b> Esta página no instala cookies propias de seguimiento. El video incrustado pertenece a Facebook y las plataformas de pago tienen sus propias políticas de privacidad y cookies, que aplican cuando los usas.</p>"}, "reembolsos": {"titulo": "Reembolsos y Cancelaciones", "html": "\n<p><b>Cancelación antes de elaborar.</b> Si tu informe aún no se ha elaborado, puedes cancelar tu compra y recibir el reembolso completo por el mismo medio de pago que usaste.</p>\n<p><b>Derecho de retracto.</b> En compras a distancia realizadas desde Colombia, tienes derecho de retracto dentro de los 5 días hábiles siguientes a la compra, siempre que el servicio no haya comenzado a prestarse (informe elaborado o entregado, o sesión ya realizada).</p>\n<p><b>Después de la entrega.</b> Como el informe es un producto digital personalizado, una vez entregado el PDF no aplica devolución de ese informe.</p>\n<p><b>Reprogramar tu sesión.</b> Puedes cambiar la fecha y hora de tu sesión una vez, avisando con al menos 12 horas de anticipación. Si no te presentas y no avisas, la sesión se entiende por realizada; para resolver tus dudas puedes adquirir una Sesión Extra.</p>\n<p><b>Si nosotros no podemos prestarte el servicio,</b> te devolvemos el 100% de tu pago.</p>\n<p><b>Cómo pedir un reembolso.</b> Escríbenos por WhatsApp al +57 321 4607575 con tu nombre y la fecha de compra. Los tiempos de abono dependen de tu banco o de PayPal.</p>"}, "aviso": {"titulo": "Aviso Legal", "html": "\n<p>Los estudios de JN Astrología —astrología, numerología y angeología— son una herramienta de <b>orientación, autoconocimiento y reflexión personal</b>.</p>\n<p>No reemplazan el consejo ni el tratamiento de profesionales de la salud física o mental, ni la asesoría legal, financiera o de cualquier otra profesión regulada. Si estás pasando por una situación de salud o de emergencia, acude a los profesionales y servicios correspondientes.</p>\n<p>Ningún contenido de esta página garantiza resultados específicos: la interpretación es una guía y las decisiones que tomes a partir de ella son tu responsabilidad.</p>\n<p>JN Astrología · Atención por WhatsApp +57 321 4607575 · Colombia.</p>"}};
+function abrirLegal(clave){
+  const doc = LEGAL[clave];
+  if(!doc) return;
+  mostrarCompra(false);
+  document.getElementById('mMedallion').textContent = '§';
+  document.getElementById('mTitle').textContent = doc.titulo;
+  document.getElementById('mFull').innerHTML = doc.html;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') cerrarModal(); });
+</script>
 </body>
 </html>
