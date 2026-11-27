@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JN Astrología — Tu Informe Astrológico Integral</title>
+<meta name="description" content="Estudios astrológicos personales en PDF + sesión privada de 1 hora por WhatsApp. Carta Natal, Sinastría, Retorno Solar, Tránsitos, Numerología y más. Pagos locales en Colombia, Argentina, Ecuador y Perú.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JN Astrología — Tu Informe Astrológico Integral">
+<meta property="og:description" content="Estudios astrológicos personales en PDF + sesión privada de 1 hora por WhatsApp. Pagos locales en Colombia, Argentina, Ecuador y Perú.">
+<meta property="og:image" content="assets/img/portada-video.webp">
+<link rel="icon" type="image/png" href="assets/img/logo-jn.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf6ef; --cream2:#f1e7d0; --ink:#38302a; --muted:#7d6f57;
+    --gold:#b08d3c; --gold2:#c9a959; --gold-dark:#8a6d2f; --gold-soft:#e9dcbc;
+    --card:#fffdf8; --line:#e6d9bd; --wa:#22c15e; --wa-dark:#1aa34e;
+    --shadow:0 20px 45px rgba(138,109,47,.14); --shadow-sm:0 8px 24px rgba(138,109,47,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;font-weight:300}
+  h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.15;color:#2f2822}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+  .kicker{letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-size:12.5px;font-weight:600}
+  .ornament{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:10px auto 0}
+  .ornament::before,.ornament::after{content:"";height:1px;width:64px;background:linear-gradient(90deg,transparent,var(--gold2));display:block}
+  .ornament::after{background:linear-gradient(90deg,var(--gold2),transparent)}
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(138,109,47,.06)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:12px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .brand img{width:46px;height:46px;object-fit:contain}
+  .brand .bt{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:700;line-height:1}
+  .brand .bt span{color:var(--gold)}
+  .brand small{display:block;font-family:'Jost',sans-serif;font-size:10px;letter-spacing:3.5px;color:var(--muted);text-transform:uppercase;font-weight:500;margin-top:3px}
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:500;border-radius:999px;padding:14px 28px;font-size:16px;text-align:center;transition:all .25s;border:1px solid transparent;cursor:pointer;letter-spacing:.3px}
+  .btn-wa{background:linear-gradient(180deg,#2bd46b,var(--wa));color:#fff;box-shadow:0 10px 22px rgba(34,193,94,.30)}
+  .btn-wa:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(34,193,94,.36)}
+  .btn-gold{background:linear-gradient(160deg,var(--gold2),var(--gold) 55%,var(--gold-dark));color:#fff;box-shadow:0 10px 22px rgba(176,141,60,.32)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(176,141,60,.4)}
+  .btn-paypal{background:#fff;color:#003087;border-color:#b9c8e4}
+  .btn-paypal:hover{border-color:#003087;transform:translateY(-2px)}
+  .btn-ghost{background:transparent;border-color:var(--gold2);color:var(--gold-dark)}
+  .btn-ghost:hover{background:#fff}
+  .btn-sm{padding:10px 20px;font-size:14.5px}
+  /* Hero */
+  .hero{position:relative;padding:64px 0 44px;text-align:center;overflow:hidden;background:radial-gradient(900px 480px at 50% -120px,#fff3d6 0%,rgba(255,243,214,0) 60%),radial-gradient(700px 500px at 85% 110%,#f3e8cd 0%,rgba(243,232,205,0) 55%),var(--cream)}
+  .hero-logo{width:118px;height:118px;object-fit:contain;margin:0 auto 10px;filter:drop-shadow(0 8px 18px rgba(138,109,47,.25))}
+  .hero h1{font-size:clamp(32px,5.4vw,54px);margin:16px auto 14px;max-width:840px}
+  .hero h1 em{color:var(--gold);font-style:italic}
+  .hero p.sub{max-width:660px;margin:0 auto 30px;color:var(--muted);font-size:18.5px;font-weight:300}
+  .video-box{position:relative;max-width:880px;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(90,70,25,.28);border:1px solid var(--gold-soft);background:#1c1710;aspect-ratio:16/9}
+  .video-box .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .video-box .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,22,12,.06),rgba(28,22,12,.38));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;border:0;width:100%}
+  .play{width:86px;height:86px;border-radius:50%;background:rgba(255,253,248,.96);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(0,0,0,.35);transition:transform .25s}
+  .veil:hover .play{transform:scale(1.08)}
+  .play::after{content:"";border-left:26px solid var(--gold-dark);border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:7px}
+  .veil .vlabel{color:#fff;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;font-size:13px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+  .video-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-alt{margin-top:12px;font-size:14px;color:var(--muted)}
+  .video-alt a{color:var(--gold-dark);font-weight:500}
+  .hero-cta{margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .trust{margin:26px auto 0;max-width:760px;display:flex;justify-content:center;gap:10px 26px;flex-wrap:wrap;color:var(--muted);font-size:15px}
+  .trust b{color:var(--ink);font-weight:500}
+  .trust span::before{content:"✦ ";color:var(--gold)}
+  /* Sections */
+  section{padding:70px 0}
+  .band{background:linear-gradient(180deg,#fffdf8,#fdf8ec);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{text-align:center;max-width:720px;margin:0 auto 40px}
+  .sec-head h2{font-size:clamp(29px,4.2vw,40px);margin-top:10px}
+  .sec-head p{color:var(--muted);margin-top:10px;font-size:17px}
+  /* Incluye */
+  .incluye{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:center}
+  .incluye .foto{border-radius:20px;box-shadow:var(--shadow);border:6px solid #fff}
+  .incluye h3{font-size:30px;margin-bottom:6px}
+  .incluye ul{list-style:none;margin:16px 0 22px}
+  .incluye li{padding:11px 0 11px 36px;position:relative;border-bottom:1px dashed var(--line);font-size:16.5px}
+  .incluye li:last-child{border-bottom:0}
+  .incluye li::before{content:"✦";position:absolute;left:6px;color:var(--gold);font-size:15px}
+  .incluye li b{font-weight:500}
+  .incluye .foto2{border-radius:20px;box-shadow:var(--shadow-sm);border:6px solid #fff}
+  /* Pasos */
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .paso{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 26px;text-align:center;box-shadow:var(--shadow-sm)}
+  .paso .num{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fdf3d3,var(--cream2));border:1.5px solid var(--gold2);color:var(--gold-dark);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:700;margin:0 auto 14px}
+  .paso h3{font-size:22px;margin-bottom:6px}
+  .paso p{color:var(--muted);font-size:15.5px}
+  /* Grupos y tarjetas */
+  .grupo{margin-bottom:64px}
+  .grupo:last-child{margin-bottom:10px}
+  .grupo-img{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:6px solid #fff;max-width:920px;margin:0 auto}
+  .grupo-head{text-align:center;margin:26px auto 26px;max-width:640px}
+  .grupo-head h3{font-size:31px}
+  .grupo-head p{color:var(--muted);margin-top:6px;font-size:16.5px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(305px,1fr));gap:22px;align-items:stretch}
+  .cards.una{max-width:480px;margin:0 auto}
+  .card{position:relative;background:linear-gradient(180deg,#fffefa,#fdf8ec);border:1px solid var(--line);border-radius:24px;padding:38px 30px 30px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .card.destacada{border:1.5px solid var(--gold2);background:linear-gradient(180deg,#fffdf4,#fbf1d7);box-shadow:0 24px 48px rgba(138,109,47,.20)}
+  .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(160deg,var(--gold2),var(--gold-dark));color:#fff;font-size:11.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;border-radius:999px;padding:6px 16px;white-space:nowrap;box-shadow:0 8px 18px rgba(138,109,47,.35)}
+  .medallion{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fdf3d3,var(--cream2));border:1.5px solid var(--gold2);display:flex;align-items:center;justify-content:center;font-size:31px;color:var(--gold-dark);font-family:'Cormorant Garamond',serif;box-shadow:inset 0 2px 8px rgba(255,255,255,.8),0 6px 14px rgba(138,109,47,.15)}
+  .card h4{font-size:26px;margin:16px 0 6px}
+  .card .desc{color:var(--muted);font-size:15.5px;max-width:300px}
+  .card .rule{width:52px;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);margin:18px auto 4px}
+  .price-main{font-family:'Cormorant Garamond',serif;font-size:50px;font-weight:700;color:#2f2822;line-height:1.05}
+  .price-main span{font-size:20px;color:var(--gold);letter-spacing:2px;font-weight:600}
+  .price-others{list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 22px}
+  .price-others li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:14px;color:var(--muted);font-weight:400}
+  .card .btn{width:100%;margin-top:9px}
+  .card .spacer{flex:1}
+  .wa-link{margin-top:14px;color:var(--wa-dark);font-weight:500;text-decoration:none;font-size:15px}
+  .wa-link:hover{text-decoration:underline}
+  /* Pagos locales */
+  .pagos{border-radius:24px;padding:44px 30px;text-align:center;background:linear-gradient(150deg,#3b3226,#57462a 60%,#6d5626);color:#f5edd9;box-shadow:var(--shadow)}
+  .pagos h3{font-size:30px;color:#fff;margin-bottom:10px}
+  .pagos p{color:#e8dcbc;max-width:700px;margin:0 auto;font-size:16.5px}
+  .pagos p b{color:#fff;font-weight:500}
+  .flags{font-size:34px;letter-spacing:12px;margin-top:18px}
+  /* FAQ */
+  .faq{max-width:800px;margin:0 auto}
+  details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+  summary{font-weight:500;cursor:pointer;font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  summary::after{content:"+";color:var(--gold);font-size:24px;font-family:'Cormorant Garamond',serif}
+  details[open ] summary::after{content:"–"}
+  details p{color:var(--muted);margin-top:9px}
+  /* CTA final */
+  .cta-final{position:relative;text-align:center;border-radius:24px;padding:52px 24px;background:radial-gradient(700px 300px at 50% -60px,#fff3d6,rgba(255,243,214,0) 70%),linear-gradient(180deg,#fffdf8,#f7ecd2);border:1px solid var(--gold-soft);box-shadow:var(--shadow)}
+  .cta-final img{width:96px;height:96px;object-fit:contain;margin:0 auto 8px}
+  .cta-final h2{font-size:clamp(27px,4.2vw,38px);margin-bottom:10px}
+  .cta-final p{color:var(--muted);margin-bottom:24px;font-size:17px}
+  footer{padding:38px 0 96px;text-align:center;color:var(--muted);font-size:14.5px}
+  footer img{width:58px;height:58px;object-fit:contain;margin:0 auto 10px}
+  /* WhatsApp flotante */
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:linear-gradient(180deg,#2bd46b,var(--wa));display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(20,120,55,.4);text-decoration:none;transition:transform .2s}
+  .wa-float:hover{transform:scale(1.07)}
+  .wa-float svg{width:31px;height:31px;fill:#fff}
+
+
+  .brand-lockup{height:56px;width:auto}
+  .hero-lockup{width:min(440px,88vw);height:auto;margin:0 auto 4px;filter:drop-shadow(0 10px 22px rgba(138,109,47,.20))}
+  .cta-lockup{width:min(320px,80vw);height:auto;margin:0 auto 10px}
+  .footer-lockup{height:48px;width:auto;margin:0 auto 12px}
+  .flag{width:21px;height:14px;object-fit:cover;border-radius:3px;display:inline-block;vertical-align:-2px;box-shadow:0 0 0 1px rgba(90,70,25,.15)}
+  .flag-lg{width:44px;height:30px;object-fit:cover;border-radius:6px;display:inline-block;vertical-align:middle;box-shadow:0 4px 12px rgba(0,0,0,.35);margin:0 5px}
+  /* Responsive: tablet */
+  @media(max-width:1024px){
+    section{padding:58px 0}
+    .cards{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  }
+  /* Responsive: celular y tablet pequeña */
+  @media(max-width:820px){
+    .incluye{grid-template-columns:1fr;gap:28px}
+    .pasos{grid-template-columns:1fr}
+    .hero{padding:44px 0 34px}
+    .hero-logo{width:92px;height:92px}
+    .brand .bt{font-size:21px}
+    .brand-lockup{height:44px}
+    .brand img{width:38px;height:38px}
+    .grupo-img{border-width:4px}
+    .card{padding:34px 22px 26px}
+    .price-main{font-size:44px}
+    .play{width:70px;height:70px}
+  }
+  @media(max-width:520px){
+    .brand-lockup{height:38px}
+    .brand small{display:none}
+    header .btn{padding:9px 15px;font-size:13.5px}
+    .hero p.sub{font-size:16.5px}
+    .hero-cta .btn{width:100%}
+    .trust{font-size:14px;gap:8px 16px}
+    .flags{font-size:28px;letter-spacing:8px}
+    section{padding:46px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#">
+      <img class="brand-lockup" src="assets/img/logo-completo-horizontal.png" alt="JN Astrología — Informes astrológicos personales">
+    </a>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20estudios" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <img class="hero-lockup" src="assets/img/logo-completo-vertical.png" alt="JN Astrología — Informes astrológicos personales">
+    <h1>¿Repites los mismos patrones en el amor, el dinero o tus decisiones, <em>y no sabes por qué?</em></h1>
+    <p class="sub">No es casualidad ni mala suerte. Tu carta natal es un mapa personal que explica quién eres y qué estás viviendo. Descúbrelo en este video:</p>
+    <div class="video-box" id="videoBox">
+      <img class="poster" src="assets/img/portada-video.webp" alt="Portada del video de JN Astrología">
+      <button class="veil" onclick="cargarVideo()" aria-label="Reproducir el video de JN Astrología">
+        <span class="play"></span>
+        <span class="vlabel">Ver el video</span>
+      </button>
+    </div>
+    <p class="video-alt">Si el video no carga aquí, <a href="https://web.facebook.com/reel/1692575482424749" target="_blank" rel="noopener">míralo en Facebook</a>.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#estudios">Ver los estudios y precios</a>
+      <a class="btn btn-wa" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20estudios" target="_blank" rel="noopener">Conversemos por WhatsApp</a>
+    </div>
+    <div class="trust">
+      <span>Informe personal en <b>PDF</b></span>
+      <span><b>Sesión privada de 1 hora</b> por WhatsApp</span>
+      <span>Pagos locales en <img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> <img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> <img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> <img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"></span>
+    </div>
+  </div>
+</div>
+
+<!-- QUÉ INCLUYE -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Tu informe integral</p>
+      <h2>Esto es lo que recibes</h2>
+      <div class="ornament">✦</div>
+      <p>Un estudio hecho para ti, nunca un horóscopo genérico más.</p>
+    </div>
+    <div class="incluye">
+      <img class="foto" src="assets/img/informe-sobre.webp" alt="Informe astrológico integral de JN Astrología saliendo de su sobre" loading="lazy">
+      <div>
+        <h3>Un mapa claro de tu vida, en tus manos</h3>
+        <ul>
+          <li><b>Informe completo en PDF</b> para guardar y leer cuando quieras (en Carta Natal, unas 40 páginas).</li>
+          <li><b>Sesión privada de 1 hora por WhatsApp</b> para preguntar todo y resolver tus dudas.</li>
+          <li><b>100% personal:</b> se elabora con tus datos de nacimiento, solo para ti.</li>
+          <li><b>Sin tecnicismos:</b> lenguaje claro, directo a lo que estás viviendo.</li>
+        </ul>
+        <img class="foto2" src="assets/img/la-sesion.webp" alt="Sesión privada por WhatsApp de JN Astrología" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="band" style="padding:56px 0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Simple</p>
+      <h2>Así de fácil funciona</h2>
+      <div class="ornament">✦</div>
+    </div>
+    <div class="pasos">
+      <div class="paso"><div class="num">1</div><h3>Elige tu estudio</h3><p>Escoge el estudio que necesitas y paga con tarjeta, PayPal o tu medio de pago local.</p></div>
+      <div class="paso"><div class="num">2</div><h3>Recibe tu informe</h3><p>Te enviamos tu informe personal en PDF, elaborado con tus datos de nacimiento.</p></div>
+      <div class="paso"><div class="num">3</div><h3>Tu sesión por WhatsApp</h3><p>Agendamos tu sesión privada de 1 hora para resolver todas tus dudas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTUDIOS -->
+<section id="estudios">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Estudios y precios</p>
+      <h2>Elige el estudio que necesitas hoy</h2>
+      <div class="ornament">✦</div>
+      <p>Precio principal en dólares y también en tu moneda local. Todos incluyen el informe en PDF y la sesión de 1 hora por WhatsApp (excepto Sesión Extra, que es solo la sesión).</p>
+    </div>
+
+    <!-- CARTA NATAL -->
+    <div class="grupo">
+      <div class="grupo-img"><img src="assets/img/carta-natal.webp" alt="Carta Natal de JN Astrología" loading="lazy"></div>
+      <div class="grupo-head">
+        <h3>Tu mapa personal</h3>
+        <p>El punto de partida: entender quién eres y por qué te pasa lo que te pasa.</p>
+      </div>
+      <div class="cards una">
+        <article class="card destacada">
+          <span class="badge">El más pedido</span>
+          <div class="medallion">☉</div>
+          <h4>Carta Natal</h4>
+          <p class="desc">Carta Natal completa entregada en PDF (unas 40 páginas) + sesión de 1 hora programada vía WhatsApp.</p>
+          <div class="rule"></div>
+          <p class="price-main">$20 <span>USD</span></p>
+          <ul class="price-others">
+            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $70.000 COP</li>
+            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $30.000 ARS</li>
+            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 69 PEN</li>
+            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $20 USD</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/X7XKW8JAJAQKU" target="_blank" rel="noopener">Pagar con PayPal</a>
+          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Carta%20Natal" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </article>
+      </div>
+    </div>
+
+    <!-- PAREJA -->
+    <div class="grupo">
+      <div class="grupo-img"><img src="assets/img/pareja-sinastria.webp" alt="Estudios de pareja de JN Astrología" loading="lazy"></div>
+      <div class="grupo-head">
+        <h3>Tu relación, con claridad</h3>
+        <p>Para entender el vínculo: qué los une, qué los desafía y cómo crecer juntos.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="medallion">♥</div>
+          <h4>Sinastría</h4>
+          <p class="desc">Estudio de Sinastría entregado en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <div class="rule"></div>
+          <p class="price-main">$30 <span>USD</span></p>
+          <ul class="price-others">
+            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $100.000 COP</li>
+            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $48.000 ARS</li>
+            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 100 PEN</li>
+            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $30 USD</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BN9T14K445" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/Y4NSPBEA66RYN" target="_blank" rel="noopener">Pagar con PayPal</a>
+          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Sinastr%C3%ADa" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </article>
+        <article class="card">
+          <div class="medallion">∞</div>
+          <h4>Carta Compuesta</h4>
+          <p class="desc">Carta Compuesta del Vínculo en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <div class="rule"></div>
+          <p class="price-main">$30 <span>USD</span></p>
+          <ul class="price-others">
+            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $100.000 COP</li>
+            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $48.000 ARS</li>
+            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 100 PEN</li>
+            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $30 USD</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BN9T14K445" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/Y4NSPBEA66RYN" target="_blank" rel="noopener">Pagar con PayPal</a>
+          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Carta%20Compuesta" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </article>
+      </div>
+    </div>
+
+    <!-- TU AÑO -->
+    <div class="grupo">
+      <div class="grupo-img"><img src="assets/img/tu-anio-retornos.webp" alt="Retorno Solar y Retorno Lunar de JN Astrología" loading="lazy"></div>
+      <div class="grupo-head">
+        <h3>Tu año y tu mes, por adelantado</h3>
+        <p>Para planear con claridad lo que viene en este ciclo de tu vida.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="medallion">⟳</div>
+          <h4>Retorno Solar</h4>
+          <p class="desc">Revolución Solar Anual en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <div class="rule"></div>
+          <p class="price-main">$25 <span>USD</span></p>
+          <ul class="price-others">
+            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $85.000 COP</li>
+            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $40.000 ARS</li>
+            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 85 PEN</li>
+            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $25 USD</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_CR8711YNDE" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/3JQTKUWJMTLJW" target="_blank" rel="noopener">Pagar con PayPal</a>
+          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Retorno%20Solar" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </article>
+        <article class="card">
+          <div class="medallion">☽</div>
+          <h4>Retorno Lunar</h4>
+          <p class="desc">Revolución Lunar Mensual en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <div class="rule"></div>
+          <p class="price-main">$15 <span>USD</span></p>
+          <ul class="price-others">
+            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $50.000 COP</li>
+            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $20.000 ARS</li>
+            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 50 PEN</li>
+            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $15 USD</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/SPBWVQLSSG9KA" target="_blank" rel="noopener">Pagar con PayPal</a>
+          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Retorno%20Lunar" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </article>
+      </div>
+    </div>
+
+    <!-- MOMENTO ACTUAL -->
+    <div class="grupo">
+      <div class="grupo-img"><img src="assets/img/momento-actual.webp" alt="Tránsitos y Eclipses de JN Astrología" loading="lazy"></div>
+      <div class="grupo-head">
+        <h3>Lo que estás viviendo ahora</h3>
+        <p>El cielo de este momento y cómo te está moviendo por dentro.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="medallion">♄</div>
+          <h4>Tránsitos</h4>
+          <p class="desc">Informe de Tránsitos Planetarios en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <div class="rule"></div>
+          <p class="price-main">$20 <span>USD</span></p>
+          <ul class="price-others">
+            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $70.000 COP</li>
+            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $30.000 ARS</li>
+            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 69 PEN</li>
+            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $20 USD</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/X7XKW8JAJAQKU" target="_blank" rel="noopener">Pagar con PayPal</a>
+          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Tr%C3%A1nsitos" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </article>
+        <article class="card">
+          <div class="medallion">◑</div>
+          <h4>Eclipses</h4>
+          <p class="desc">Estudio de Eclipses e Impacto Natal en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <div class="rule"></div>
+          <p class="price-main">$15 <span>USD</span></p>
+          <ul class="price-others">
+            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $50.000 COP</li>
+            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $24.000 ARS</li>
+            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 50 PEN</li>
+            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $15 USD</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/SPBWVQLSSG9KA" target="_blank" rel="noopener">Pagar con PayPal</a>
+          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Eclipses" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </article>
+      </div>
+    </div>
+
+    <!-- CICLOS DE VIDA -->
+    <div class="grupo">
+      <div class="grupo-img"><img src="assets/img/ciclos-de-vida.webp" alt="Ciclos de Vida de JN Astrología" loading="lazy"></div>
+      <div class="grupo-head">
+        <h3>Tus ciclos y tu historia</h3>
+        <p>La mirada profunda: los tiempos de tu vida y los eventos que la marcaron.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="medallion">◐</div>
+          <h4>Atacires</h4>
+          <p class="desc">Atacires y Ciclos de Vida en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <div class="rule"></div>
+          <p class="price-main">$20 <span>USD</span></p>
+          <ul class="price-others">
+            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $70.000 COP</li>
+            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $30.000 ARS</li>
+            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 69 PEN</li>
+            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $20 USD</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/X7XKW8JAJAQKU" target="_blank" rel="noopener">Pagar con PayPal</a>
+          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Atacires" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </article>
+        <article class="card">
+          <div class="medallion">✧</div>
+          <h4>Armónicos</h4>
+          <p class="desc">Estudio de Cartas Armónicas en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <div class="rule"></div>
+          <p class="price-main">$20 <span>USD</span></p>
+          <ul class="price-others">
+            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $70.000 COP</li>
+            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $30.000 ARS</li>
+            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 69 PEN</li>
+            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $20 USD</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/X7XKW8JAJAQKU" target="_blank" rel="noopener">Pagar con PayPal</a>
+          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Arm%C3%B3nicos" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </article>
+        <article class="card">
+          <div class="medallion">✦</div>
+          <h4>Eventos de Vida</h4>
+          <p class="desc">Cronología de Eventos de Vida en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <div class="rule"></div>
+          <p class="price-main">$20 <span>USD</span></p>
+          <ul class="price-others">
+            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $70.000 COP</li>
+            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $30.000 ARS</li>
+            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 69 PEN</li>
+            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $20 USD</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_BQLZ9MER7X" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/X7XKW8JAJAQKU" target="_blank" rel="noopener">Pagar con PayPal</a>
+          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Eventos%20de%20Vida" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </article>
+      </div>
+    </div>
+
+    <!-- LUZ INTERIOR -->
+    <div class="grupo">
+      <div class="grupo-img"><img src="assets/img/luz-interior.webp" alt="Numerología y Angeología de JN Astrología" loading="lazy"></div>
+      <div class="grupo-head">
+        <h3>Tu luz interior</h3>
+        <p>Los números de tu vida, la guía de tus ángeles y tu sesión adicional.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="medallion">♆</div>
+          <h4>Numerología</h4>
+          <p class="desc">Estudio Numerológico Profundo en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <div class="rule"></div>
+          <p class="price-main">$15 <span>USD</span></p>
+          <ul class="price-others">
+            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $50.000 COP</li>
+            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $24.000 ARS</li>
+            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 50 PEN</li>
+            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $15 USD</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/SPBWVQLSSG9KA" target="_blank" rel="noopener">Pagar con PayPal</a>
+          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Numerolog%C3%ADa" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </article>
+        <article class="card">
+          <div class="medallion">☼</div>
+          <h4>Angeología</h4>
+          <p class="desc">Estudio Angeológico Sagrado en PDF + sesión de 1 hora programada vía WhatsApp.</p>
+          <div class="rule"></div>
+          <p class="price-main">$15 <span>USD</span></p>
+          <ul class="price-others">
+            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $50.000 COP</li>
+            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $24.000 ARS</li>
+            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 50 PEN</li>
+            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $15 USD</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/SPBWVQLSSG9KA" target="_blank" rel="noopener">Pagar con PayPal</a>
+          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20el%20estudio%20de%20Angeolog%C3%ADa" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </article>
+        <article class="card">
+          <div class="medallion">✆</div>
+          <h4>Sesión Extra</h4>
+          <p class="desc">Sesión Privada Adicional de 1 hora por WhatsApp, para seguir resolviendo tus dudas.</p>
+          <div class="rule"></div>
+          <p class="price-main">$15 <span>USD</span></p>
+          <ul class="price-others">
+            <li><img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> $50.000 COP</li>
+            <li><img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> $24.000 ARS</li>
+            <li><img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"> S/ 50 PEN</li>
+            <li><img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> $15 USD</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-gold" href="https://checkout.bold.co/payment/LNK_GPZ2LVH8EA" target="_blank" rel="noopener">Pagar con tarjeta débito o crédito</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/SPBWVQLSSG9KA" target="_blank" rel="noopener">Pagar con PayPal</a>
+          <a class="wa-link" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20una%20Sesi%C3%B3n%20Extra%20de%201%20hora" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </article>
+      </div>
+    </div>
+
+    <!-- PAGOS LOCALES -->
+    <div class="pagos">
+      <h3>Medios de pago locales en tu país</h3>
+      <p>Aceptamos medios de pago locales en <b>Colombia, Argentina, Ecuador y Perú</b>, además de tarjeta débito o crédito y PayPal desde cualquier país. Paga en tu moneda y sin vueltas.</p>
+      <div class="flags"><img class="flag-lg" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> <img class="flag-lg" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> <img class="flag-lg" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> <img class="flag-lg" src="assets/img/banderas/pe.png" alt="Bandera de Perú"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Dudas frecuentes</p>
+      <h2>Preguntas y respuestas</h2>
+      <div class="ornament">✦</div>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>¿Qué datos necesito para mi estudio?</summary>
+        <p>Solo tu fecha, hora y lugar de nacimiento. Si no conoces tu hora exacta, escríbenos por WhatsApp y te orientamos antes de comprar.</p>
+      </details>
+      <details>
+        <summary>¿Cómo recibo mi informe?</summary>
+        <p>Recibes tu informe personal en PDF y agendamos contigo la sesión privada de 1 hora por WhatsApp para resolver todas tus dudas.</p>
+      </details>
+      <details>
+        <summary>¿Puedo pagar desde mi país?</summary>
+        <p>Sí. Tenemos medios de pago locales en Colombia, Argentina, Ecuador y Perú, y también puedes pagar con tarjeta débito o crédito o con PayPal desde cualquier país.</p>
+      </details>
+      <details>
+        <summary>¿Es un horóscopo genérico?</summary>
+        <p>No. Cada informe se elabora de forma personal con tus datos de nacimiento. Es un estudio hecho solo para ti.</p>
+      </details>
+      <details>
+        <summary>¿Y si no sé qué estudio elegir?</summary>
+        <p>Escríbenos por WhatsApp, cuéntanos qué estás viviendo y te recomendamos el estudio ideal para tu momento.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section>
+  <div class="wrap">
+    <div class="cta-final">
+      <img class="cta-lockup" src="assets/img/logo-completo-vertical.png" alt="JN Astrología — Informes astrológicos personales">
+      <h2>Empieza hoy a entender tu vida con claridad</h2>
+      <p>Elige tu estudio o conversemos primero por WhatsApp. Sin compromiso.</p>
+      <a class="btn btn-wa" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20estudios" target="_blank" rel="noopener">Conversemos por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="footer-lockup" src="assets/img/logo-completo-horizontal.png" alt="JN Astrología — Informes astrológicos personales">
+    <p><b style="color:var(--gold-dark)">JN Astrología</b> · Informes astrológicos personales en PDF + sesión por WhatsApp</p>
+    <p>Pagos locales en Colombia <img class="flag" src="assets/img/banderas/co.png" alt="Bandera de Colombia"> · Argentina <img class="flag" src="assets/img/banderas/ar.png" alt="Bandera de Argentina"> · Ecuador <img class="flag" src="assets/img/banderas/ec.png" alt="Bandera de Ecuador"> · Perú <img class="flag" src="assets/img/banderas/pe.png" alt="Bandera de Perú"></p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/573214607575?text=Hola%20JN%20Astrolog%C3%ADa%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20estudios" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.7 29l7.3-1.5c1.2.7 2.6 1 4 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.1c-.3.9-1.9 1.7-2.6 1.7-.7.1-1.5.2-5-1.1-4.2-1.8-6.9-6-7.1-6.3-.2-.3-1.7-2.3-1.7-4.4s1.1-3.1 1.5-3.5c.4-.4.8-.5 1.1-.5h.8c.3 0 .6 0 .9.7l1.3 3.1c.1.3.2.6 0 .9l-.6.9-.6.7c-.1.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l3 1.4c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+</a>
+
+<script>
+function cargarVideo(){
+  var box = document.getElementById('videoBox');
+  box.innerHTML = '<iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1692575482424749%2F&show_text=false&width=560" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" title="Video de bienvenida JN Astrología"></iframe>';
+}
+</script>
+
+</body>
+</html>
